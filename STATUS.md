@@ -3,15 +3,17 @@
 > **Keep this file up to date.** Every time you ship a significant change, update the relevant section.  
 > This prevents "we already did that" and "why did we do it that way" conversations.
 
-Last updated: 2026-10-17
+Last updated: 2026-12-11
 
 ---
 
 ## System Health
 
+> **2026-12-11 audit.** Four nodes send heartbeats; only the Raspberry Pi has a public URL plus a fresh signed endpoint proof and can serve traffic. The three `estate-*`/`node-0f47…` records heartbeat without `node_url`, so `/nodes/list`, `/network/stats` and `/stats/public` now expose `nodes_online` (routable) separately from `nodes_heartbeat`. The enterprise pricing page now scopes the $0.10 rate to sub-1B models and drops unsupported savings/SLA claims. These changes are in review, not deployed yet.
+
 | Component | Status | Notes |
 |-----------|--------|-------|
-| app.gstdtoken.xyz | ✅ Live | Cloudflare deployment run #640 succeeded; production health/KV returned `ok` on 2026-10-17. The node-list and public-stats endpoints now agree: 0 registered/online nodes, tasks, and payouts. No live node end-to-end cycle has been verified. Cron scheduling is still deferred. |
+| app.gstdtoken.xyz | ✅ Live | Cloudflare deployment run #640 succeeded; production health/KV returned `ok` on 2026-10-17. The node-list and public-stats endpoints now distinguish 4 heartbeat nodes from 1 routable node (2026-12-11 audit). No live node end-to-end cycle has been verified. Cron scheduling is still deferred. |
 | gstdtoken.xyz | ✅ Live | Landing page on Cloudflare Workers |
 | Upstash Redis | ✅ Connected | Production Worker health/KV check returned `ok` on 2026-10-17. |
 | TON Contracts | ✅ Deployed | GSTDJetton, SettlementMaster v2, AgentRegistry, DAOVoting, EcosystemTreasury, Escrow live on mainnet (re-verified on-chain 2026-08-13); GSTDJetton admin renounced (`addr_none`); SettlementMaster v2 adds quorum-attested P2P settlement, not externally audited. SettlementMaster/EcosystemTreasury owner deliberately NOT transferred to DAOVoting — see governance quorum bug below. |

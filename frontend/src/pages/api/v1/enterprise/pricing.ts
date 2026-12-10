@@ -1,7 +1,6 @@
 /**
  * GET /api/v1/enterprise/pricing
- * Public pricing endpoint — compare GSTD vs AWS/Azure/OpenAI.
- * No auth required — used for marketing/onboarding.
+ * Public reference pricing. Rates are indicative ranges, not a quote.
  */
 import type { NextApiRequest, NextApiResponse } from 'next';
 
@@ -12,113 +11,90 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     const { monthly_tokens = '10000000' } = req.query;
     const tokens = Math.max(1_000_000, Math.min(10_000_000_000, Number(monthly_tokens)));
 
-    const gstdPer1M = 0.10;
+    // GPU-backed models cannot be sold below their electricity/hardware cost. The
+    // $0.10 rate is therefore scoped to sub-1B CPU models, where it is defensible.
+    const tiers = [
+        { id: 'edge',  label: 'up to 1B parameters (CPU/edge)', per_1m_usd: 0.10 },
+        { id: 'small', label: '7-9B parameters (GPU)',          per_1m_usd: 0.90 },
+        { id: 'large', label: '70B parameters (GPU)',           per_1m_usd: 4.00 },
+    ];
+    const defaultTier = tiers[0];
 
     function cost(per1M: number) {
         return parseFloat(((tokens / 1_000_000) * per1M).toFixed(2));
     }
 
     const competitors = [
-        {
-            provider:    'OpenAI GPT-4o',
-            per_1m_usd:  5.00,
-            cost_usd:    cost(5.00),
-            notes:       'Input tokens only; output ~3× more',
-        },
-        {
-            provider:    'OpenAI GPT-4 Turbo',
-            per_1m_usd:  10.00,
-            cost_usd:    cost(10.00),
-            notes:       'Input tokens; widely used in enterprise',
-        },
-        {
-            provider:    'AWS Bedrock (Claude 3.5 Sonnet)',
-            per_1m_usd:  3.00,
-            cost_usd:    cost(3.00),
-            notes:       'Input tokens; Claude via Amazon',
-        },
-        {
-            provider:    'AWS Bedrock (Llama 3)',
-            per_1m_usd:  0.65,
-            cost_usd:    cost(0.65),
-            notes:       'Open-source model, cheapest on Bedrock',
-        },
-        {
-            provider:    'Azure OpenAI GPT-4o',
-            per_1m_usd:  5.00,
-            cost_usd:    cost(5.00),
-            notes:       'Enterprise Azure pricing',
-        },
-        {
-            provider:    'Google Vertex AI (Gemini Pro)',
-            per_1m_usd:  3.50,
-            cost_usd:    cost(3.50),
-            notes:       'Gemini 1.5 Pro input',
-        },
-        {
-            provider:    'Anthropic Claude 3.5 Sonnet (direct)',
-            per_1m_usd:  3.00,
-            cost_usd:    cost(3.00),
-            notes:       'Direct API, no cloud markup',
-        },
+        { provider: 'OpenAI GPT-4o',                          per_1m_usd: 5.00, notes: 'Input tokens only; output costs more' },
+        { provider: 'OpenAI GPT-4 Turbo',                     per_1m_usd: 10.00, notes: 'Input tokens only' },
+        { provider: 'AWS Bedrock (Claude 3.5 Sonnet)',        per_1m_usd: 3.00, notes: 'Input tokens; proprietary model' },
+        { provider: 'AWS Bedrock (Llama 3 8B)',               per_1m_usd: 0.65, notes: 'Open-weight model on a hosted cloud' },
+        { provider: 'Azure OpenAI GPT-4o',                    per_1m_usd: 5.00, notes: 'Input tokens only' },
+        { provider: 'Google Vertex AI (Gemini 1.5 Pro)',      per_1m_usd: 3.50, notes: 'Input tokens only' },
+        { provider: 'Anthropic Claude 3.5 Sonnet (direct)',   per_1m_usd: 3.00, notes: 'Input tokens only' },
     ];
-
-    const gstdCost = cost(gstdPer1M);
 
     const comparison = competitors.map(c => ({
         ...c,
-        savings_vs_gstd_usd: parseFloat((c.cost_usd - gstdCost).toFixed(2)),
-        savings_vs_gstd_pct: parseFloat(((1 - gstdPer1M / c.per_1m_usd) * 100).toFixed(1)),
-        multiplier:          parseFloat((c.per_1m_usd / gstdPer1M).toFixed(1)),
+        cost_usd: cost(c.per_1m_usd),
+        // Ratio only; not a claim of equivalent quality or savings.
+        multiplier_vs_edge_tier: parseFloat((c.per_1m_usd / defaultTier.per_1m_usd).toFixed(1)),
     }));
 
     return res.status(200).json({
         gstd: {
-            per_1m_tokens_usd:  gstdPer1M,
-            total_cost_usd:     gstdCost,
-            monthly_tokens:     tokens,
-            model:              'llama3.1:8b (default) or any node-available model',
-            infrastructure:     'Decentralized node network — no data center lock-in',
-            why_cheaper: [
-                'No AWS/Azure/GCP infrastructure markup',
-                'Node operators earn rewards in GSTD — not billed hourly at cloud rates',
-                'Open-source models — no per-token licensing fees',
-                'P2P routing — eliminates load balancer / API gateway costs',
-                'Token supply designed for accessibility, not speculation',
+            per_1m_tokens_usd: defaultTier.per_1m_usd,
+            applies_to:        defaultTier.label,
+            total_cost_usd:    cost(defaultTier.per_1m_usd),
+            monthly_tokens:    tokens,
+            tiers: tiers.map(t => ({ ...t, total_cost_usd: cost(t.per_1m_usd) })),
+            model:             'any open-weight model installed on a participating node; availability varies by node hardware',
+            infrastructure:    'Decentralized node network — no single data-center lock-in',
+            pricing_basis: [
+                'The $0.10 rate is a reference for sub-1B CPU models only.',
+                'GPU-backed 7-9B models are priced from $0.90/1M to cover electricity and hardware.',
+                'No per-seat fee and no egress charge.',
+                'Rates are indicative, not a quote: /api/v1/models/available lists what is actually online.',
+            ],
+            limitations: [
+                'No SLA or uptime guarantee unless separately agreed in writing.',
+                'Output quality and context window depend on the chosen open-weight model.',
+                'Inference runs on third-party operator hardware; encrypt sensitive data end-to-end.',
             ],
         },
         competitors: comparison.sort((a, b) => b.per_1m_usd - a.per_1m_usd),
+        comparison_note:
+            'List prices for hosted proprietary models, input tokens only, for orientation. ' +
+            'They are not like-for-like: different models, quality, context limits and SLAs. ' +
+            'Output tokens usually cost several times more.',
         enterprise_tiers: [
             {
-                name:    'Starter',
-                tier:    'starter',
-                price:   'Free to $9/mo',
-                tokens:  '10M tokens/month',
-                rpm:     10,
-                features: ['API key access', 'OpenAI-compatible endpoint', 'Basic usage analytics'],
+                name:     'Starter',
+                tier:     'starter',
+                price:    'Free',
+                tokens:   'pay-as-you-go',
+                rpm:      10,
+                features: ['API key access', 'OpenAI-compatible chat completions', 'Best-effort routing to verified nodes'],
             },
             {
-                name:    'Professional',
-                tier:    'professional',
-                price:   '$89/mo',
-                tokens:  '100M tokens/month',
-                rpm:     60,
-                features: ['Everything in Starter', 'Model routing preferences', 'Priority node selection', 'SLA 99.5%'],
+                name:     'Professional',
+                tier:     'professional',
+                price:    'Usage-based',
+                tokens:   'volume pricing on request',
+                rpm:      60,
+                features: ['Priority routing to verified nodes', 'Usage analytics'],
             },
             {
-                name:    'Enterprise',
-                tier:    'enterprise',
-                price:   'Custom',
-                tokens:  '1B+ tokens/month',
-                rpm:     500,
+                name:     'Enterprise',
+                tier:     'enterprise',
+                price:    'Custom',
+                tokens:   'committed capacity',
+                rpm:      500,
                 features: [
-                    'Everything in Professional',
-                    'Dedicated node pools',
-                    'Private model deployment',
-                    'Fine-tuning is paused; custom fine-tuned models are unavailable',
-                    'Dedicated support',
-                    'SLA 99.9%',
-                    'On-prem deployment option',
+                    'Dedicated capacity subject to contract',
+                    'Private deployment review',
+                    'Support terms by agreement',
+                    'SLA only if signed separately',
                 ],
             },
         ],
@@ -126,10 +102,10 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
             step_1: 'POST /api/v1/enterprise/keys to create an API key',
             step_2: 'Use endpoint: https://app.gstdtoken.xyz/api/v1/chat/completions',
             step_3: 'Authorization: Bearer gstd_your_api_key',
-            step_4: 'Same format as OpenAI API — drop-in replacement',
+            step_4: 'OpenAI-compatible chat completions; verify model/tool support before migration',
             openai_compatible: true,
             sdk_example: `
-// Drop-in OpenAI replacement
+// OpenAI-compatible client
 import OpenAI from 'openai';
 
 const client = new OpenAI({
@@ -138,7 +114,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: 'llama3.1:8b',  // or any GSTD node model
+  model: 'llama3.1:8b',
   messages: [{ role: 'user', content: 'Hello!' }],
 });
             `.trim(),

@@ -7,7 +7,7 @@
  */
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { kvGet, kvKeys, kvMGet, kvSet } from '../../../../lib/kv';
-import { dedupeNodeRecords, isNodeOnline, parseNodeRecords } from '../../../../lib/node-status';
+import { dedupeNodeRecords, isNodeOnline, isNodeRoutable, parseNodeRecords } from '../../../../lib/node-status';
 import type { NodeRecord } from './register';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -29,11 +29,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         }
 
         const registeredNodes = dedupeNodeRecords(nodes);
-        const onlineNodes = registeredNodes.filter(node => isNodeOnline(node));
+        const heartbeatNodes = registeredNodes.filter(node => isNodeOnline(node));
+        const routableNodes = registeredNodes.filter(node => isNodeRoutable(node));
         const totalRegisteredCount = registeredNodes.length;
 
-        // Strip sensitive fields for public listing
-        const public_nodes = onlineNodes.map(n => ({
+        // Only nodes with a public URL and a fresh signed endpoint proof are usable
+        // capacity; heartbeat-only nodes stay out of the public list.
+        const public_nodes = routableNodes.map(n => ({
             node_id:         n.node_id,
             name:            n.name,
             mode:            n.mode,
@@ -49,6 +51,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             uptime_hours:    n.uptime_hours,
             last_seen:       n.last_seen,
             is_online:       true,
+            routable:        true,
         }));
 
         // Cache node count for heartbeat endpoint (avoids expensive KEYS scan every heartbeat)
@@ -56,9 +59,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         return res.status(200).json({
             count:      public_nodes.length,
+            nodes_online:    public_nodes.length,
+            nodes_heartbeat: heartbeatNodes.length,
+            nodes_unroutable: Math.max(0, heartbeatNodes.length - public_nodes.length),
             total_registered: totalRegisteredCount,
             registration_events: parseInt(totalRegistered || '0', 10),
-            offline_count: Math.max(0, totalRegisteredCount - public_nodes.length),
+            offline_count: Math.max(0, totalRegisteredCount - heartbeatNodes.length),
             peers:      public_nodes,
             nodes:      public_nodes,
             timestamp:  Date.now(),
