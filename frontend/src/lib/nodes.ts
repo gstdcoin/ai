@@ -15,6 +15,7 @@ import { canonicalModelId } from './modelId';
 import { kvGet, kvKeys, kvMGet } from './kv';
 import { safeNodeUrl } from './safeNodeUrl';
 import { dedupeNodeRecords, isNodeOnline, parseNodeRecords } from './node-status';
+import { endpointVerified } from './nodeEndpointStatus';
 
 export const NODE_MODEL = 'auto';
 
@@ -39,6 +40,7 @@ export interface ActiveNode {
     ramFreeMb:   number;
     cpuScore:    number;
     lastSeenMs:  number;    // ms since last heartbeat
+    verified:    boolean;   // fresh signed endpoint proof (routable capacity)
 }
 
 // ── Node discovery ────────────────────────────────────────────────────────────
@@ -75,12 +77,19 @@ export async function getActiveNodes(preferModel?: string): Promise<ActiveNode[]
                 if (model !== 'auto' && !hasModel) continue;
                 const score = (hasModel ? 100 : 0) + (ramFreeMb / 1024) * 10 + cpuScore * 0.1;
 
-                nodes.push({ nodeId: n.node_id, url, score, models, ramFreeMb, cpuScore, lastSeenMs });
+                const candidate: ActiveNode = {
+                    nodeId: n.node_id, url, score, models, ramFreeMb, cpuScore, lastSeenMs,
+                    verified: endpointVerified(n),
+                };
+                // Unproven endpoints stay out of routing: a heartbeat alone does not
+                // mean the platform can reach the node, and the old behaviour sent
+                // traffic to loopback/docker URLs that never answered.
+                if (candidate.verified) nodes.push(candidate);
             } catch { continue; }
         }
     } catch { /* KV unavailable */ }
 
-    return nodes.sort((a, b) => b.score - a.score);
+    return nodes.sort((a, b) => (Number(b.verified) - Number(a.verified)) || (b.score - a.score));
 }
 
 /**

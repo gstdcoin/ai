@@ -531,19 +531,19 @@ export const ClientDashboard: React.FC = () => {
                                         <TrendingDown className="w-16 h-16 text-green-400" />
                                     </div>
                                     <p className="text-sm text-green-400 mb-1 flex items-center">
-                                        {t('client.projectedSavings')}
-                                        <span title={t('client.savingsTooltip')}>
+                                        {t('client.avgCostPerTask', 'Average cost per task')}
+                                        <span title={t('client.avgCostTooltip', 'Total spent divided by completed tasks. No comparison with other providers is implied.')}>
                                             <Info className="w-3 h-3 ml-1 cursor-help" />
                                         </span>
                                     </p>
                                     <div className="flex items-baseline space-x-2">
                                         <span className="text-4xl font-bold text-white">
-                                            {((stats?.total_spent_gstd || 0) * 2.8).toFixed(2)}
+                                            {((stats?.completed_tasks || 0) > 0 ? (stats!.total_spent_gstd / stats!.completed_tasks) : 0).toFixed(2)}
                                         </span>
                                         <span className="text-xl text-gray-400 font-medium">GSTD</span>
                                     </div>
                                     <p className="text-xs text-gray-500 mt-2">
-                                        ≈ $ {((stats?.total_spent_gstd || 0) * 2.8 * 6.5).toFixed(0)} saved vs centralized cloud
+                                        {t('client.completedTasksCount', '{{count}} completed tasks', { count: stats?.completed_tasks || 0 })}
                                     </p>
                                 </div>
 
@@ -553,8 +553,10 @@ export const ClientDashboard: React.FC = () => {
                                         <p className="text-xl font-bold text-white">{(stats?.total_spent_gstd || 0).toFixed(2)} GSTD</p>
                                     </div>
                                     <div className="p-4 bg-gray-800/50 rounded-xl border border-gray-700/50">
-                                        <p className="text-xs text-gray-500 mb-1">{t('roi_efficiency', 'ROI Efficiency')}</p>
-                                        <p className="text-xl font-bold text-blue-400">+280%</p>
+                                        <p className="text-xs text-gray-500 mb-1">{t('completion_rate', 'Completion rate')}</p>
+                                        <p className="text-xl font-bold text-blue-400">
+                                            {((stats?.total_tasks_created || 0) > 0 ? ((stats!.completed_tasks / stats!.total_tasks_created) * 100) : 0).toFixed(0)}%
+                                        </p>
                                     </div>
                                 </div>
                             </div>

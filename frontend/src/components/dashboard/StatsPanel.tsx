@@ -8,7 +8,7 @@ import { logger } from '../../lib/logger';
 import { apiGet } from '../../lib/apiClient';
 import { toast } from '../../lib/toast';
 import { RefreshCw } from 'lucide-react';
-import InvestmentSavingsWidget from './InvestmentSavingsWidget';
+import VerifiedCapacityWidget from './VerifiedCapacityWidget';
 import SystemHealth from './SystemHealth';
 
 interface Stats {
@@ -243,9 +243,9 @@ export default function StatsPanel() {
         <SystemHealth />
       </div>
 
-      {/* Investment Savings Widget */}
+      {/* Verified capacity widget */}
       <div className="mb-8">
-        <InvestmentSavingsWidget />
+        <VerifiedCapacityWidget />
       </div>
 
       {/* Графики выполненных задач */}
