@@ -4,7 +4,7 @@
  */
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { kvGet, kvKeys, kvMGet, kvLLen } from '../../../../lib/kv';
-import { dedupeNodeRecords, isNodeOnline, parseNodeRecords } from '../../../../lib/node-status';
+import { dedupeNodeRecords, isNodeOnline, isNodeRoutable, parseNodeRecords } from '../../../../lib/node-status';
 import type { NodeRecord } from '../nodes/register';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -35,6 +35,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         // Filter sub-keys (node:X:pull_queue etc.) and deduplicate by URL
         const rootNodeKeys = allNodeKeys.filter((k: string) => !k.slice(5).includes(':'));
         let nodesOnline = 0;
+        let nodesHeartbeat = 0;
         let registeredNodes = 0;
         const tasksDone = parseInt(totalTasksCompleted || '0', 10);
 
@@ -43,13 +44,16 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             const records = parseNodeRecords<NodeRecord>(values);
             const dedupedRecords = dedupeNodeRecords(records);
             registeredNodes = dedupedRecords.length;
-            nodesOnline = dedupedRecords.filter(node => isNodeOnline(node)).length;
+            nodesHeartbeat = dedupedRecords.filter(node => isNodeOnline(node)).length;
+            nodesOnline = dedupedRecords.filter(node => isNodeRoutable(node)).length;
         }
 
         const totalReg = registeredNodes;
 
         return res.status(200).json({
             nodes_online:           nodesOnline,
+            nodes_heartbeat:        nodesHeartbeat,
+            nodes_unroutable:       Math.max(0, nodesHeartbeat - nodesOnline),
             active_nodes:           nodesOnline,
             total_registered:       totalReg,
             registration_events:    parseInt(totalRegistered || '0', 10),

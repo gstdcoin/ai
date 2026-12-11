@@ -8,8 +8,17 @@ import { kvGet, kvKeys } from '../../../../lib/kv';
 import type { EnterpriseKey } from './keys';
 import { randomId } from '../../../../lib/randomId';
 
-// GSTD pricing: $0.10 per 1M tokens (vs OpenAI $1-15, AWS $1.5-21)
+// Reference rate for sub-1B CPU/edge models only; see ratePer1M() for tiers.
 const GSTD_PRICE_PER_1M_TOKENS = 0.10;
+
+// Reference rate by model class. The 0.10 rate is only defensible for sub-1B
+// CPU/edge models; applying it to a GPU model understates the operator's cost.
+function ratePer1M(model: string): number {
+    const m = model.toLowerCase();
+    if (/70b|72b|mixtral|command-r-plus/.test(m)) return 4.00;
+    if (/[789]b|13b|14b|qwen|llama3|mistral|gemma/.test(m)) return 0.90;
+    return GSTD_PRICE_PER_1M_TOKENS;
+}
 
 function getMasterKey(): string {
     return process.env.ENTERPRISE_MASTER_KEY || '';
@@ -73,7 +82,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // Aggregate
     const totalTokens   = filtered.reduce((s, r) => s + r.total_tokens, 0);
     const totalRequests = filtered.length;
-    const costUsd       = (totalTokens / 1_000_000) * GSTD_PRICE_PER_1M_TOKENS;
+    const costUsd       = filtered.reduce((s, r) => s + (r.total_tokens / 1_000_000) * ratePer1M(r.model), 0);
 
     // Per-model breakdown
     const byModel = new Map<string, { requests: number; tokens: number }>();
@@ -106,21 +115,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             total_requests: totalRequests,
             total_tokens:   totalTokens,
             cost_usd:       parseFloat(costUsd.toFixed(4)),
-            cost_gstd:      parseFloat((costUsd / 0.01).toFixed(2)), // assuming $0.01/GSTD
+            cost_gstd:      null,
+            cost_gstd_note: 'No fixed USD/GSTD rate is published. Use the quote returned for each request.',
             pct_monthly_limit_used: pct_limit_used,
         },
         by_model: Object.fromEntries(
             Array.from(byModel.entries()).map(([model, data]) => [model, {
                 ...data,
-                cost_usd: parseFloat(((data.tokens / 1_000_000) * GSTD_PRICE_PER_1M_TOKENS).toFixed(4)),
+                cost_usd: parseFloat(((data.tokens / 1_000_000) * ratePer1M(model)).toFixed(4)),
             }])
         ),
         pricing: {
-            gstd_per_1m_tokens:    GSTD_PRICE_PER_1M_TOKENS,
-            vs_openai_gpt4:        '$15.00 / 1M tokens (150x more expensive)',
-            vs_aws_bedrock_claude: '$3.00 / 1M tokens (30x more expensive)',
-            vs_azure_openai:       '$6.00 / 1M tokens (60x more expensive)',
-            savings_vs_openai:     `${((1 - GSTD_PRICE_PER_1M_TOKENS / 15) * 100).toFixed(0)}% cheaper`,
+            reference_rates_usd_per_1m: { edge_le_1b: 0.10, gpu_7_9b: 0.90, gpu_70b: 4.00 },
+            applies_to: 'Reference rates. The actual charge is the quote returned for the request; output tokens and model size change the cost.',
+            comparison_note: 'Hosted proprietary list prices are not like-for-like: different models, quality, context limits and SLAs. This endpoint does not claim a savings percentage.',
+            sla: 'None unless separately agreed in writing.',
         },
         key_info: keyMeta ? {
             name:  keyMeta.name,

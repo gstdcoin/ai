@@ -8,7 +8,7 @@
  */
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { kvGet, kvSet, kvKeys, kvMGet, kvLLen } from '../../../../lib/kv';
-import { dedupeNodeRecords, isNodeOnline, parseNodeRecords } from '../../../../lib/node-status';
+import { dedupeNodeRecords, isNodeOnline, isNodeRoutable, parseNodeRecords } from '../../../../lib/node-status';
 import type { NodeRecord } from '../nodes/register';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -43,7 +43,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         const rootNodeKeys = nodeKeys.filter((k: string) => !k.slice(5).includes(':'));
         const nodeValues = rootNodeKeys.length > 0 ? await kvMGet(rootNodeKeys) : [];
         const nodeRecords = dedupeNodeRecords(parseNodeRecords<NodeRecord>(nodeValues));
-        const nodesOnline = nodeRecords.filter(node => isNodeOnline(node)).length;
+        const nodesHeartbeat = nodeRecords.filter(node => isNodeOnline(node)).length;
+        const nodesOnline = nodeRecords.filter(node => isNodeRoutable(node)).length;
         // If total_registered KV counter is 0 (likely due to kvIncr failure), use the deduplicated registry count.
         const totalReg = nodeRecords.length;
         const gstdPaid    = parseFloat(totalGstdPaid     || '0');
@@ -82,6 +83,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return res.status(200).json({
             // Node counts (real KV data)
             nodes_online:           nodesOnline,
+            nodes_heartbeat:        nodesHeartbeat,
+            nodes_unroutable:       Math.max(0, nodesHeartbeat - nodesOnline),
             active_nodes:           nodesOnline,
             active_workers:         nodesOnline,
             total_nodes:            totalReg,

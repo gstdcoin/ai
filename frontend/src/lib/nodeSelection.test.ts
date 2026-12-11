@@ -3,7 +3,7 @@ vi.mock('./kv',()=>({kvGet:vi.fn(),kvKeys:vi.fn().mockResolvedValue(['node:real'
 import {kvMGet} from './kv';
 import {getActiveNodes,callNodeChat,resolveNodeUrl,streamNodeChat,callNodeParallel} from './nodes';
 afterEach(()=>{vi.unstubAllEnvs();vi.unstubAllGlobals();vi.clearAllMocks()});
-function registry(){vi.mocked(kvMGet).mockResolvedValue([JSON.stringify({node_id:'real',node_url:'https://current-node.example.com',last_seen:new Date().toISOString(),capabilities:['exact:small'],cpu_cores:4})])}
+function registry(){vi.mocked(kvMGet).mockResolvedValue([JSON.stringify({node_id:'real',node_url:'https://current-node.example.com',last_seen:new Date().toISOString(),capabilities:['exact:small'],cpu_cores:4,endpoint_verified_url:'https://current-node.example.com',endpoint_verified_key:'a'.repeat(64),endpoint_verified_at:Date.now()})])}
 it('does not route a specific model to a node advertising only another variant',async()=>{registry();expect(await getActiveNodes('exact:large')).toEqual([])});
 it('prefers the live registry over a stale configured tunnel',async()=>{
  registry();vi.stubEnv('GSTD_NODE_URL','https://old-node.example.com');
@@ -25,7 +25,7 @@ it('does not accept a substituted parallel response',async()=>{
 });
 
 it('treats an omitted tag as latest without treating other variants as equal',async()=>{
- vi.mocked(kvMGet).mockResolvedValue([JSON.stringify({node_id:'real',node_url:'https://current-node.example.com',last_seen:new Date().toISOString(),capabilities:['example:latest'],cpu_cores:4})]);
+ vi.mocked(kvMGet).mockResolvedValue([JSON.stringify({node_id:'real',node_url:'https://current-node.example.com',last_seen:new Date().toISOString(),capabilities:['example:latest'],cpu_cores:4,endpoint_verified_url:'https://current-node.example.com',endpoint_verified_key:'a'.repeat(64),endpoint_verified_at:Date.now()})]);
  expect(await getActiveNodes('example')).toHaveLength(1);
  expect(await getActiveNodes('example:small')).toEqual([]);
  vi.stubGlobal('fetch',vi.fn().mockImplementation(async()=>new Response(JSON.stringify({model:'example:latest',choices:[{message:{content:'ok'}}]}))));
