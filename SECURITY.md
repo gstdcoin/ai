@@ -4,7 +4,7 @@
 
 Please report security issues **privately** instead of opening a public issue.
 
-- Prefer: [GitHub Security Advisories](https://github.com/gstdcoin/ai/security/advisories/new) (private disclosure).
+- Prefer: [GitHub Security Advisories](https://gitlab.com/gstdcoin/ai/security/advisories/new) (private disclosure).
 - Alternatively: contact the maintainers through the official Telegram channel listed on [https://app.gstdtoken.xyz](https://app.gstdtoken.xyz) (footer).
 
 Include steps to reproduce, affected components (frontend, contracts), and severity if known.

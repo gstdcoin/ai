@@ -8,13 +8,13 @@ The seven-repository domain migration is merged. Website/platform production che
 
 | Repository | Default branch | Owns | Boundary |
 | --- | --- | --- | --- |
-| [ai](https://github.com/gstdcoin/ai) | main | Platform, registry/task APIs, Redis ledger, escrow orchestration and Telegram webhook | Cloudflare application; bots do not run on compute nodes |
-| [gstdbot](https://github.com/gstdcoin/gstdbot) | main | Compute daemon, Ollama integration, installer and operator dashboard | Source, approved signed release and installed process are separate |
-| [web](https://github.com/gstdcoin/web) | main | Public website, explanation and optional demo | Main app/payment state belongs to ai |
-| [contracts](https://github.com/gstdcoin/contracts) | master | Tact source, Sandbox tests and deployment evidence | Source/Testnet proof does not activate mainnet |
-| [A2A](https://github.com/gstdcoin/A2A) | master | Python/JavaScript clients and bounded local MCP connector | Integration SDK; the monitors are not compute executors by default |
-| [gstd-bridge](https://github.com/gstdcoin/gstd-bridge) | main | Deferred Rust bridge research | No production vaults, deposits or withdrawals |
-| [gstdcoin](https://github.com/gstdcoin/gstdcoin) | main | Public profile and entry links | Navigation only |
+| [ai](https://gitlab.com/gstdcoin/ai) | main | Platform, registry/task APIs, Redis ledger, escrow orchestration and Telegram webhook | Cloudflare application; bots do not run on compute nodes |
+| [gstdbot](https://gitlab.com/gstdcoin/gstdbot) | main | Compute daemon, Ollama integration, installer and operator dashboard | Source, approved signed release and installed process are separate |
+| [web](https://gitlab.com/gstdcoin/web) | main | Public website, explanation and optional demo | Main app/payment state belongs to ai |
+| [contracts](https://gitlab.com/gstdcoin/contracts) | master | Tact source, Sandbox tests and deployment evidence | Source/Testnet proof does not activate mainnet |
+| [A2A](https://gitlab.com/gstdcoin/A2A) | master | Python/JavaScript clients and bounded local MCP connector | Integration SDK; the monitors are not compute executors by default |
+| [gstd-bridge](https://gitlab.com/gstdcoin/gstd-bridge) | main | Deferred Rust bridge research | No production vaults, deposits or withdrawals |
+| [gstdcoin](https://gitlab.com/gstdcoin/gstdcoin) | main | Public profile and entry links | Navigation only |
 
 Defaults remain unchanged so existing links and CI targets remain valid. All publication in this maintenance work uses gstdcoin repositories and branches. Repository About descriptions are already present; README summaries, canonical links and operating boundaries provide the longer descriptions. Existing LICENSE/NOTICE files and third-party rights are unchanged.
 
@@ -22,14 +22,14 @@ Defaults remain unchanged so existing links and CI targets remain valid. All pub
 
 | Proposal | Disposition | Next review |
 | --- | --- | --- |
-| [Node PR 7](https://github.com/gstdcoin/gstdbot/pull/7) | Retained: its shell-command changes are not in current main. | Review the scoped orchestrator/validator changes against current source; avoid importing stale lockfile churn. No remediation assurance is inferred from the PR title. |
-| [Node PR 8](https://github.com/gstdcoin/gstdbot/pull/8) | Draft retained: signed installer/update candidate, separate from merged CPU/recovery work. | Rebase on current main and validate an operator-approved compatible release before promotion. |
-| [Node PR 10](https://github.com/gstdcoin/gstdbot/pull/10) | Draft retained: self-tests, real task journal and scheduled maintenance are new changes. | Integrate with current capacity/CPU/failure behavior; verify drain semantics and persistent journal. |
-| [Website PR 12](https://github.com/gstdcoin/web/pull/12) | Owned draft replaces the old external-head PR 10, preserving its proposal. | Website checks plus signed-installer/release dependency; no production deployment from this draft. The installer URL is immutable and its checksum was checked without execution. |
-| [Platform host-offers branch](https://github.com/gstdcoin/ai/tree/codex/verified-host-offers) | Separate candidate, not promoted by the Redis deployment. | Compare with current registry/price contracts and test verified hardware/full price semantics. |
-| [Platform mainnet-remediation branch](https://github.com/gstdcoin/ai/tree/codex/mainnet-remediation) | Preserve for scoped integration review. | Compare current main before reusing diagnostics/Telegram changes; do not overwrite the deployed runtime/RPC fixes. |
+| [Node PR 7](https://gitlab.com/gstdcoin/gstdbot/pull/7) | Retained: its shell-command changes are not in current main. | Review the scoped orchestrator/validator changes against current source; avoid importing stale lockfile churn. No remediation assurance is inferred from the PR title. |
+| [Node PR 8](https://gitlab.com/gstdcoin/gstdbot/pull/8) | Draft retained: signed installer/update candidate, separate from merged CPU/recovery work. | Rebase on current main and validate an operator-approved compatible release before promotion. |
+| [Node PR 10](https://gitlab.com/gstdcoin/gstdbot/pull/10) | Draft retained: self-tests, real task journal and scheduled maintenance are new changes. | Integrate with current capacity/CPU/failure behavior; verify drain semantics and persistent journal. |
+| [Website PR 12](https://gitlab.com/gstdcoin/web/pull/12) | Owned draft replaces the old external-head PR 10, preserving its proposal. | Website checks plus signed-installer/release dependency; no production deployment from this draft. The installer URL is immutable and its checksum was checked without execution. |
+| [Platform host-offers branch](https://gitlab.com/gstdcoin/ai/tree/codex/verified-host-offers) | Separate candidate, not promoted by the Redis deployment. | Compare with current registry/price contracts and test verified hardware/full price semantics. |
+| [Platform mainnet-remediation branch](https://gitlab.com/gstdcoin/ai/tree/codex/mainnet-remediation) | Preserve for scoped integration review. | Compare current main before reusing diagnostics/Telegram changes; do not overwrite the deployed runtime/RPC fixes. |
 
-[Contracts PR 1](https://github.com/gstdcoin/contracts/pull/1) is retained as closed legacy design history. It proposes broad SettlementMaster changes and generated build artifacts for a retired reward-sender path. Current ledger withdrawals use custody-owner-signed canonical transfers; per-job escrow has separate v1/v2 evidence. No claim is made that every legacy proposal was implemented. Future reuse needs a scoped source change and current transfer tests.
+[Contracts PR 1](https://gitlab.com/gstdcoin/contracts/pull/1) is retained as closed legacy design history. It proposes broad SettlementMaster changes and generated build artifacts for a retired reward-sender path. Current ledger withdrawals use custody-owner-signed canonical transfers; per-job escrow has separate v1/v2 evidence. No claim is made that every legacy proposal was implemented. Future reuse needs a scoped source change and current transfer tests.
 
 Merged PRs and existing topic branches remain accessible for provenance. No branch, tag, release, operator state or signing material was deleted. A branch name alone does not establish an active implementation or deployment.
 
@@ -45,8 +45,8 @@ CI checks may run for documentation-only pushes in some repositories. Never inte
 
 ## Product and automation status — 2026-11-24
 
-[Website PR 16](https://github.com/gstdcoin/web/pull/16) is merged and live: [Compute Passport](https://gstdtoken.xyz/network) shows real registry data, pinned-root signature verification and service health. [Platform PR 24](https://github.com/gstdcoin/ai/pull/24) is merged and deployed with the owner-authorized fixed-domain Telegram maintenance operation. Both passed their required source/preview/production checks.
+[Website PR 16](https://gitlab.com/gstdcoin/web/pull/16) is merged and live: [Compute Passport](https://gstdtoken.xyz/network) shows real registry data, pinned-root signature verification and service health. [Platform PR 24](https://gitlab.com/gstdcoin/ai/pull/24) is merged and deployed with the owner-authorized fixed-domain Telegram maintenance operation. Both passed their required source/preview/production checks.
 
-The later one-off [Telegram cutover run](https://github.com/gstdcoin/ai/actions/runs/45328945462) was refused before runner allocation because GitHub reports an account billing lock. Treat this as an external automation blocker, not a passing test or a source regression. Runtime releases must continue to wait for their required checks; current production remains the previously validated deployments. Restore Actions before rerunning the prepared cutover or relying on new CI runs. Preserve existing tokens and node identity.
+The later one-off [Telegram cutover run](https://gitlab.com/gstdcoin/ai/actions/runs/45328945462) was refused before runner allocation because GitHub reports an account billing lock. Treat this as an external automation blocker, not a passing test or a source regression. Runtime releases must continue to wait for their required checks; current production remains the previously validated deployments. Restore Actions before rerunning the prepared cutover or relying on new CI runs. Preserve existing tokens and node identity.
 
 Node PR 8 and website PR 12 now describe only their remaining installer scope. Real-task history/scheduled maintenance in node PR 10 and reviewed-GPU offers remain separate candidates; no claim is made that their unmerged code is in production. No branch or historical evidence was deleted.

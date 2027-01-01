@@ -7,7 +7,7 @@ The current profiles linked above take precedence over older experimental descri
 # GSTD Platform
 
 > The web app, API and Telegram bot behind GSTD — decentralized AI compute on TON — running on Cloudflare Workers.
-> Node software is maintained separately in [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot).
+> Node software is maintained separately in [gstdcoin/gstdbot](https://gitlab.com/gstdcoin/gstdbot).
 
 [![Platform](https://img.shields.io/badge/platform-app.gstdtoken.com-00d2ff?style=flat-square)](https://app.gstdtoken.com)
 [![Telegram](https://img.shields.io/badge/Telegram-@gstdaibot-26a5e4?style=flat-square)](https://t.me/gstdaibot)
@@ -20,7 +20,7 @@ The current profiles linked above take precedence over older experimental descri
 
 The platform provides APIs and UI for node registration, heartbeats, task queues, and network statistics. These capabilities do not mean workers or paid jobs are currently available. Check the live endpoints before relying on network availability. The 2026-10-25 integration release fixes native node-signature verification within the Cloudflare CPU budget, Redis registry serialization, peer liveness and server-owned task counters. See [the operational contract](docs/PLATFORM_OPERATIONS.md) for validation and remaining boundaries.
 
-The codebase is evolving and is not an externally audited production financial system. Smart-contract deployment and limitations are documented in [gstdcoin/contracts](https://github.com/gstdcoin/contracts).
+The codebase is evolving and is not an externally audited production financial system. Smart-contract deployment and limitations are documented in [gstdcoin/contracts](https://gitlab.com/gstdcoin/contracts).
 
 ## Live endpoints
 
@@ -157,7 +157,7 @@ Dashboard login requires a fresh TonConnect proof. Set `GSTD_TONCONNECT_AUTH_DOM
 The node client is maintained separately. Production task availability and rewards are not guaranteed; check live stats first:
 
 ```bash
-git clone https://github.com/gstdcoin/gstdbot
+git clone https://gitlab.com/gstdcoin/gstdbot
 cd gstdbot
 npm install
 cp .env.example .env
@@ -165,7 +165,7 @@ cp .env.example .env
 npm start
 ```
 
-See [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot) for full setup guide.
+See [gstdcoin/gstdbot](https://gitlab.com/gstdcoin/gstdbot) for full setup guide.
 
 ---
 
@@ -174,11 +174,11 @@ See [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot) for full setup guide
 | Repo | Description |
 |---|---|
 | **gstdcoin/ai** | **This repo — Cloudflare-hosted platform app, API and Telegram bot** |
-| [gstdcoin/web](https://github.com/gstdcoin/web) | Public website (gstdtoken.com) |
-| [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot) | Node software (TypeScript, ARM64, Ollama) |
-| [gstdcoin/A2A](https://github.com/gstdcoin/A2A) | Experimental client libraries and agent docs |
-| [gstdcoin/contracts](https://github.com/gstdcoin/contracts) | TON smart contracts (Tact, unaudited) |
-| [gstdcoin/gstd-bridge](https://github.com/gstdcoin/gstd-bridge) | Bridge research scaffold (deferred, not deployed) |
+| [gstdcoin/web](https://gitlab.com/gstdcoin/web) | Public website (gstdtoken.com) |
+| [gstdcoin/gstdbot](https://gitlab.com/gstdcoin/gstdbot) | Node software (TypeScript, ARM64, Ollama) |
+| [gstdcoin/A2A](https://gitlab.com/gstdcoin/A2A) | Experimental client libraries and agent docs |
+| [gstdcoin/contracts](https://gitlab.com/gstdcoin/contracts) | TON smart contracts (Tact, unaudited) |
+| [gstdcoin/gstd-bridge](https://gitlab.com/gstdcoin/gstd-bridge) | Bridge research scaffold (deferred, not deployed) |
 
 ---
 

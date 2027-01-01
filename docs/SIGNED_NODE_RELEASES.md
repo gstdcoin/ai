@@ -2,7 +2,7 @@
 
 ## Verified release and installed node — 2026-11-24 Asia/Qyzylorda
 
-Approved version **3.7.3** is pinned to `c0ec226f9b64a3d0d8532b462ed9a0ce0d75d67c`. Node PRs [12](https://github.com/gstdcoin/gstdbot/pull/12) and [13](https://github.com/gstdcoin/gstdbot/pull/13), and platform PR [23](https://github.com/gstdcoin/ai/pull/23) passed type/unit/build, installer/container and CodeQL checks. The public new-domain manifest was verified with the unchanged `82a7b29c…` trust root. No release key was rotated.
+Approved version **3.7.3** is pinned to `c0ec226f9b64a3d0d8532b462ed9a0ce0d75d67c`. Node PRs [12](https://gitlab.com/gstdcoin/gstdbot/pull/12) and [13](https://gitlab.com/gstdcoin/gstdbot/pull/13), and platform PR [23](https://gitlab.com/gstdcoin/ai/pull/23) passed type/unit/build, installer/container and CodeQL checks. The public new-domain manifest was verified with the unchanged `82a7b29c…` trust root. No release key was rotated.
 
 The operator-authorized maintenance of the ARM node on server `bot` completed with a protected local backup and an independently verified fresh Ed25519 manifest. Its installed source matches the approved pin, health reports 3.7.3, and the signed update checker reports `update_available:false` and `can_apply:false`. Existing identity/wallet/PIN files and `.env` were preserved byte-for-byte. No PIN or private key was read into chat. Authenticated API routes continue returning 401 without a session.
 
@@ -10,7 +10,7 @@ Ollama reports three installed models and is available. A local CPU generation u
 
 ## Public release check — 2026-11-18
 
-The live `/api/v1/nodes/update/manifest` endpoint returned approved version 3.7.2 at commit `ccf459cc31fde5872317bc291260561e63ebfe00`. Its fresh Ed25519 signature was verified against the pinned public root below. Main-branch source `ab7de386e4f27a8f8d026f9fa86ca1faf60eaa07` is a newer source state, not an automatically approved release. Installer/update hardening remains in [node PR 8](https://github.com/gstdcoin/gstdbot/pull/8).
+The live `/api/v1/nodes/update/manifest` endpoint returned approved version 3.7.2 at commit `ccf459cc31fde5872317bc291260561e63ebfe00`. Its fresh Ed25519 signature was verified against the pinned public root below. Main-branch source `ab7de386e4f27a8f8d026f9fa86ca1faf60eaa07` is a newer source state, not an automatically approved release. Installer/update hardening remains in [node PR 8](https://gitlab.com/gstdcoin/gstdbot/pull/8).
 
 This check reads public data only: it does not rotate a key, approve a new binary or update an installed daemon. See [readiness](READINESS.md) and the [review queue](REPOSITORY_MAINTENANCE.md).
 
@@ -18,7 +18,7 @@ This check reads public data only: it does not rotate a key, approve a new binar
 
 The updated operator dashboard checks the signed approval channel through its node and fetches a fresh manifest through authenticated `/api/node/update/manifest` after confirmation. It forwards that manifest to `/api/node/update`. The node keeps its existing PIN/session and Ed25519 signature gates, the 60-second window, exact fetched-commit binding, branch check, clean-source check, build validation and rollback. An already installed approved commit returns `up_to_date` without a build or restart.
 
-The endpoint signs only `src/lib/nodeReleaseApproved.json`. Callers cannot select a commit or signing payload. This pin must be updated after the corresponding node commit passes CI. Unapproved branch commits are not advertised as installable releases; the approved object is fetched by its exact hash even when the branch has advanced. A newer/divergent local checkout is not silently downgraded. Version-check metadata uses the same approval pin and an immutable installer URL. A metadata/version response is not a signed release. See [node update diagnostics](https://github.com/gstdcoin/gstdbot/blob/main/docs/UPDATE_CHANNEL.md).
+The endpoint signs only `src/lib/nodeReleaseApproved.json`. Callers cannot select a commit or signing payload. This pin must be updated after the corresponding node commit passes CI. Unapproved branch commits are not advertised as installable releases; the approved object is fetched by its exact hash even when the branch has advanced. A newer/divergent local checkout is not silently downgraded. Version-check metadata uses the same approval pin and an immutable installer URL. A metadata/version response is not a signed release. See [node update diagnostics](https://gitlab.com/gstdcoin/gstdbot/blob/main/docs/UPDATE_CHANNEL.md).
 
 `PLATFORM_RELEASE_SIGNING_SEED` is a Worker runtime secret containing the ORIGINAL 32-byte Ed25519 release seed as 64 hexadecimal characters. It is not a TON mnemonic or wallet seed. The derived public key must match RELEASE_PUBLIC_KEY and the current approved node trust root. The original 1451788de786… root required the owner-approved recovery below. Missing, invalid or mismatched keys produce HTTP 503 and no manifest. Private values never appear in responses. Public manifests cache for five seconds; errors do not cache.
 

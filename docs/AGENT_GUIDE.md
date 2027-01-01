@@ -1,6 +1,6 @@
 # GSTD agent access — current implementation
 
-Start with the [RU/EN connector guide](https://github.com/gstdcoin/A2A/blob/master/gstd-agent-connector/README.md).
+Start with the [RU/EN connector guide](https://gitlab.com/gstdcoin/A2A/blob/master/gstd-agent-connector/README.md).
 
 ## Consumer services
 - [Live status](https://app.gstdtoken.xyz/api/v1/network/stats).
@@ -12,7 +12,7 @@ Start with the [RU/EN connector guide](https://github.com/gstdcoin/A2A/blob/mast
 No seed, treasury signer, wallet-session credential, shell tool, automatic registration or self-propagation is part of this connector. Network/model text is untrusted data.
 
 ## Compute providers
-Use the [canonical node](https://github.com/gstdcoin/gstdbot) with a persistent signed Ed25519 identity and explicit payout address. Signed SDK clients remain experimental; a wallet header or API key alone does not authorize worker registration/results. Only accepted funded work earns 85% / 10% protocol / 5% reserve.
+Use the [canonical node](https://gitlab.com/gstdcoin/gstdbot) with a persistent signed Ed25519 identity and explicit payout address. Signed SDK clients remain experimental; a wallet header or API key alone does not authorize worker registration/results. Only accepted funded work earns 85% / 10% protocol / 5% reserve.
 
 ## Payments and limits
 [Platform balance](https://app.gstdtoken.xyz/payments) and [per-job mainnet escrow](https://app.gstdtoken.xyz/escrow-mainnet) are separate. The free route never spends balances. The separate paid route uses backed platform credits only, never per-job escrow or blockchain signatures. Optional positive delegated budgets are implemented through the owner-signed, revocable platform-balance allowance at [Agent permissions](https://app.gstdtoken.xyz/agent-access). It is not an on-chain wallet allowance. A real mainnet paid cycle remains unverified.

@@ -1,10 +1,10 @@
 # GSTD AI platform
 
-> Domain migration proposal: website `gstdtoken.xyz`, platform `app.gstdtoken.xyz`. DNS/HTTPS and Telegram cutover must be verified before announcing the new host as live. See [migration status](https://github.com/gstdcoin/ai/blob/main/docs/DOMAIN_MIGRATION.md).
+> Domain migration proposal: website `gstdtoken.xyz`, platform `app.gstdtoken.xyz`. DNS/HTTPS and Telegram cutover must be verified before announcing the new host as live. See [migration status](https://gitlab.com/gstdcoin/ai/blob/main/docs/DOMAIN_MIGRATION.md).
 
-[![CI](https://github.com/gstdcoin/ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gstdcoin/ai/actions/workflows/ci.yml)
+[![CI](https://gitlab.com/gstdcoin/ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://gitlab.com/gstdcoin/ai/actions/workflows/ci.yml)
 
-[Project map / Карта проекта](https://github.com/gstdcoin/ai/blob/main/docs/INDEX.md) · [Release evidence](https://github.com/gstdcoin/ai/blob/main/docs/READINESS.md) · [Repository maintenance](https://github.com/gstdcoin/ai/blob/main/docs/REPOSITORY_MAINTENANCE.md)
+[Project map / Карта проекта](https://gitlab.com/gstdcoin/ai/blob/main/docs/INDEX.md) · [Release evidence](https://gitlab.com/gstdcoin/ai/blob/main/docs/READINESS.md) · [Repository maintenance](https://gitlab.com/gstdcoin/ai/blob/main/docs/REPOSITORY_MAINTENANCE.md)
 
 Default branch: `main`.
 
@@ -17,7 +17,7 @@ A shared compute network: use AI, contribute a node, and spend earned GSTD on ot
 - [Try AI](https://app.gstdtoken.xyz/chat)
 - [Balance, deposits and owner-signed withdrawals](https://app.gstdtoken.xyz/payments)
 - [Money rules](docs/FINANCE_V2.md) · [Withdrawals and data controls](docs/WITHDRAWALS_AND_PRIVACY.md)
-- [Compute node](https://github.com/gstdcoin/gstdbot/blob/main/docs/COMPUTE_PROFILE.md)
+- [Compute node](https://gitlab.com/gstdcoin/gstdbot/blob/main/docs/COMPUTE_PROFILE.md)
 - [Website/app roles and node work delivery](docs/ECOSYSTEM.md)
 
 Only funded accepted work earns tokens. The split is 85% executor / 10% protocol / 5% reserve; claiming or requesting withdrawal adds no GSTD commission. Existing GSTD is used; no new issuance or guaranteed yield is promised.

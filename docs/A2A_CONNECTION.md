@@ -1,6 +1,6 @@
 # GSTD A2A — Active Connection Data
 
-For [github.com/gstdcoin/A2A](https://github.com/gstdcoin/A2A) and any device connecting to the swarm.
+For [gitlab.com/gstdcoin/A2A](https://gitlab.com/gstdcoin/A2A) and any device connecting to the swarm.
 
 ## Endpoints (Live)
 
@@ -80,7 +80,7 @@ python3 openclaw_bridge.py
 
 ## OpenClaw Skill
 
-Автоматическая инструкция: [docs/skills/SKILL.md](https://github.com/gstdcoin/ai/blob/main/docs/skills/SKILL.md)
+Автоматическая инструкция: [docs/skills/SKILL.md](https://gitlab.com/gstdcoin/ai/blob/main/docs/skills/SKILL.md)
 
 ## Device Status in Dashboard
 

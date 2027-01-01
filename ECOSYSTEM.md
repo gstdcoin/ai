@@ -22,12 +22,12 @@ No central servers. No data centers owned by GSTD. The network is the product.
 
 | Repo | Language | Deployed at | Purpose |
 |------|----------|-------------|---------|
-| [gstdcoin/ai](https://github.com/gstdcoin/ai) | TypeScript/Next.js | Cloudflare target; deployment pending | Platform API + Dashboard |
-| [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot) | TypeScript/Node.js | Node operator machines | Node OS — runs on every compute node |
-| [gstdcoin/gstd-bridge](https://github.com/gstdcoin/gstd-bridge) | Rust | Validator machines | Cross-chain bridge validator |
-| [gstdcoin/A2A](https://github.com/gstdcoin/A2A) | Python | pip package | Agent SDK — connects any AI agent as a node |
-| [gstdcoin/contracts](https://github.com/gstdcoin/contracts) | Tact (TON) | TON blockchain | Smart contracts: token, governance, settlement |
-| [gstdcoin/web](https://github.com/gstdcoin/web) | TypeScript/Next.js | gstdtoken.xyz (Cloudflare Workers) | Public landing page |
+| [gstdcoin/ai](https://gitlab.com/gstdcoin/ai) | TypeScript/Next.js | Cloudflare target; deployment pending | Platform API + Dashboard |
+| [gstdcoin/gstdbot](https://gitlab.com/gstdcoin/gstdbot) | TypeScript/Node.js | Node operator machines | Node OS — runs on every compute node |
+| [gstdcoin/gstd-bridge](https://gitlab.com/gstdcoin/gstd-bridge) | Rust | Validator machines | Cross-chain bridge validator |
+| [gstdcoin/A2A](https://gitlab.com/gstdcoin/A2A) | Python | pip package | Agent SDK — connects any AI agent as a node |
+| [gstdcoin/contracts](https://gitlab.com/gstdcoin/contracts) | Tact (TON) | TON blockchain | Smart contracts: token, governance, settlement |
+| [gstdcoin/web](https://gitlab.com/gstdcoin/web) | TypeScript/Next.js | gstdtoken.xyz (Cloudflare Workers) | Public landing page |
 
 ---
 
@@ -206,7 +206,7 @@ stats:nodes_peak                  Counter  Peak concurrent nodes
 - [ ] `docker run -e GSTD_WALLET_ADDRESS=EQ... goldenbit/gstd-node`
 
 ### Bridge Validator
-- [ ] `git clone https://github.com/gstdcoin/gstd-bridge && cd gstd-bridge`
+- [ ] `git clone https://gitlab.com/gstdcoin/gstd-bridge && cd gstd-bridge`
 - [ ] `cp .env.example .env` and fill in RPC URLs
 - [ ] `docker-compose up -d`
 - [ ] Requires 10,000+ GSTD staked to join validator set

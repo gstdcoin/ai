@@ -3,7 +3,7 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/gstdcoin/ai.git && cd ai/frontend
+git clone https://gitlab.com/gstdcoin/ai.git && cd ai/frontend
 npm install --legacy-peer-deps
 npm run dev   # → http://localhost:3000
 ```
@@ -31,7 +31,7 @@ No KV credentials needed — `src/lib/kv.ts` falls back to in-memory store for l
 curl -fsSL https://raw.githubusercontent.com/gstdcoin/gstdbot/main/install.sh | bash
 ```
 
-The node software lives in [gstdcoin/gstdbot](https://github.com/gstdcoin/gstdbot), not in this repo.
+The node software lives in [gstdcoin/gstdbot](https://gitlab.com/gstdcoin/gstdbot), not in this repo.
 
 ## Checks Before PR
 

@@ -33,7 +33,7 @@ GET /api/v1/treasury/liquidity checks exact pool, router, token addresses, raw d
 
 ## Contract candidate and reproducible evidence
 
-The [paused candidate](https://github.com/gstdcoin/contracts/blob/master/docs/LIQUIDITY_RESERVE.md) now has a successful LP mint and full GSTD refund against real STON.fi code in isolated TON Sandbox. It implements single-sided provision as a protocol experiment, not approval to use that route economically on mainnet. The balanced/deeper-reference policy below remains the production requirement. LP custody, reserve-funding journal, keeper economic checks and real deployment are unfinished. Test funds and captured contract code never imply a real liquidity deposit.
+The [paused candidate](https://gitlab.com/gstdcoin/contracts/blob/master/docs/LIQUIDITY_RESERVE.md) now has a successful LP mint and full GSTD refund against real STON.fi code in isolated TON Sandbox. It implements single-sided provision as a protocol experiment, not approval to use that route economically on mainnet. The balanced/deeper-reference policy below remains the production requirement. LP custody, reserve-funding journal, keeper economic checks and real deployment are unfinished. Test funds and captured contract code never imply a real liquidity deposit.
 
 ## Proposed autonomous liquidity execution — not yet deployed
 

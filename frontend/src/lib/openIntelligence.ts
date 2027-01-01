@@ -390,7 +390,7 @@ export async function getGithubEcosystemDataset(limit = 30, now = Date.now()) {
         source: {
             id: 'github-atom-commit-feed',
             name: 'GitHub Atom commit feeds',
-            url: 'https://github.com/gstdcoin/ai/commits/main.atom',
+            url: 'https://gitlab.com/gstdcoin/ai/commits/main.atom',
             attribution: 'Commit timestamps and identifiers are derived from GitHub public Atom feeds; each repository links to its canonical GitHub page.',
             collection: 'Unauthenticated conditional GET, at most once per repository per UTC day; ETag used when available. At most the 20 newest feed entries are observed per repository.',
             data_policy: 'Only canonical repository URL, configured branch, commit identifiers, and commit timestamps are retained. Commit messages, authors, source code, and raw feed content are not stored.',
