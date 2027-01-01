@@ -17,7 +17,7 @@ import { callNodeChat } from '../../../../lib/nodes';
 import { edgeChat } from '../../../../lib/edgeAi';
 import { isValidWebhookRequest } from '../../../../lib/telegramWebhookAuth';
 import { LANGS, LANG_NAMES, Lang, resolveLang, t, parseCommand, parseReferrer } from '../../../../lib/tgbot/i18n';
-import { STAR_PACKS, isStarPack, starsToGstdNano, parseStarsPayload } from '../../../../lib/stars';
+import { STAR_PACKS, isStarPack, starsToGstdNano, parseStarsPayload, starsInvoice } from '../../../../lib/stars';
 import { creditStarsPurchase, units } from '../../../../lib/money';
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
@@ -228,11 +228,13 @@ async function sendBuyInvoice(c: Ctx, stars: number): Promise<void> {
     const wallet = await verifiedTelegramWallet(c.userId);
     if (!wallet) return show(c, { text: t(c.lang, 'wallet_prompt'), kb: [[{ text: t(c.lang, 'btn_app'), web_app: { url: appUrl(c.lang) } }], ...backKb(c.lang)] });
     const payload = `stars:${stars}`;
-    await tg('sendInvoice', {
-        chat_id: c.chatId, title: t(c.lang, 'buy_title', { stars }), description: t(c.lang, 'buy_desc'),
-        payload, currency: 'XTR', prices: [{ label: 'GSTD', amount: stars }],
-        provider_token: '', start_parameter: 'buy',
-    });
+        // XTR (Stars) invoices take total_amount in stars and no prices array.
+        const invoice = starsInvoice(stars);
+        await tg('sendInvoice', {
+            chat_id: c.chatId, title: t(c.lang, 'buy_title', { stars }), description: t(c.lang, 'buy_desc'),
+            payload, currency: invoice.currency, total_amount: invoice.total_amount,
+            provider_token: '', start_parameter: 'buy',
+        });
 }
 
 async function handlePreCheckout(u: any): Promise<void> {

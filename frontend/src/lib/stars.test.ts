@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Address } from '@ton/core';
 import { kvSet, kvGet } from './kv';
 import { nano, units, reconcileMoney, creditStarsPurchase, moneyBalance } from './money';
-import { STAR_PACKS, starsToGstdNano, isStarPack, purchaseAmountNano, parseStarsPayload } from './stars';
+import { STAR_PACKS, starsToGstdNano, isStarPack, purchaseAmountNano, parseStarsPayload, starsInvoice } from './stars';
 
 const custody = '0:' + '33'.repeat(32);
 let counter = 0;
@@ -44,6 +44,15 @@ describe('Telegram Stars packs', () => {
         expect(parseStarsPayload('')).toBeNull();
         expect(parseStarsPayload(null)).toBeNull();
         expect(parseStarsPayload('stars:999999999')).toBeNull();
+    });
+
+    it('builds an XTR invoice with total_amount in stars and no prices', () => {
+        for (const pack of STAR_PACKS) {
+            const invoice = starsInvoice(pack.stars);
+            expect(invoice.currency).toBe('XTR');
+            expect(invoice.total_amount).toBe(pack.stars);
+        }
+        expect(() => starsInvoice(11)).toThrow('not_a_star_pack');
     });
 });
 
