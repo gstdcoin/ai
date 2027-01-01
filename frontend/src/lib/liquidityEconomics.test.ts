@@ -6,7 +6,7 @@ function fixture():LiquidityAssessmentInput{return{amountNano:'1000000000000',av
  reference:{gstdUsdNano:'1000000000',goldUsdNano:'4000000000000',tonUsdNano:'2000000000',observedAt:now,sourcePool:'0:'+'7'.repeat(64),liquidityUsdNano:'100000000000000'},
  simulation:{amountNano:'1000000000000',pool:RESERVE_LIQUIDITY.pool,payloadHash:'a'.repeat(64),observedAt:now,success:true,expectedLp:'1000',minimumLp:'990',attachedTonNano:'1000000000',priceImpactBps:50,poolGstdNano:'100000000000000',poolGoldMicro:'25000000',lpUnderlyingGstdNano:'1000000000000',lpUnderlyingGoldMicro:'0'}};}
 it('uses integer USD and the full attached TON budget; approval is bounded by quote expiry',()=>{
- const r=assessLiquidityBatch(fixture(),now);expect(r.ok).toBe(true);expect(r.batchUsdNano).toBe('1000000000000');expect(r.conservativeGasUsdNano).toBe('2000000000');expect(r.expiresAt).toBe(now+15000);
+ const r=assessLiquidityBatch(fixture(),now);if(!r.ok)throw Error('expected approval');expect(r.batchUsdNano).toBe('1000000000000');expect(r.conservativeGasUsdNano).toBe('2000000000');expect(r.expiresAt).toBe(now+15000);
 });
 it('rejects target-pool self-pricing, stale references, uncertain simulation and changed payloads',()=>{
  let x=fixture();x.reference.sourcePool=RESERVE_LIQUIDITY.pool;expect(assessLiquidityBatch(x,now).reasons).toContain('independent_liquid_reference_required');
