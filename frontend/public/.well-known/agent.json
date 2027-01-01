@@ -3,7 +3,7 @@
   "name": "GSTD compute network",
   "description": "Discover live models and explicitly request free network inference. Paid work uses canonical GSTD through separately authorized payment paths. Early open beta; no guaranteed rewards or availability.",
   "url": "https://app.gstdtoken.xyz",
-  "documentation": "https://github.com/gstdcoin/ai/blob/main/docs/AGENT_GUIDE.md",
+  "documentation": "https://gitlab.com/gstdcoin/ai/blob/main/docs/AGENT_GUIDE.md",
   "openapi": "https://app.gstdtoken.xyz/agent-openapi.json",
   "capabilities": [
     {
@@ -43,7 +43,7 @@
     {
       "id": "compute-provider",
       "status": "signed_node_software",
-      "documentation": "https://github.com/gstdcoin/gstdbot",
+      "documentation": "https://gitlab.com/gstdcoin/gstdbot",
       "authentication": "persistent Ed25519 node identity; a wallet address alone is insufficient"
     }
   ],
@@ -71,7 +71,7 @@
   },
   "mcp": {
     "transport": "stdio",
-    "source": "https://github.com/gstdcoin/A2A/tree/master/gstd-agent-connector",
+    "source": "https://gitlab.com/gstdcoin/A2A/tree/master/gstd-agent-connector",
     "hosted_endpoint": null,
     "default_tools": [
       "gstd_status",
@@ -94,6 +94,6 @@
   ],
   "contact": {
     "telegram": "https://t.me/gstdaibot",
-    "github": "https://github.com/gstdcoin"
+    "github": "https://gitlab.com/gstdcoin"
   }
 }

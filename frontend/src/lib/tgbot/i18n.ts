@@ -51,6 +51,12 @@ const en: Dict = {
     reset: '🔄 Conversation reset.',
     lang_pick: '🌍 Choose language:', lang_set: '✅ Language set.',
     help: '❓ <b>Commands</b>\n\n/menu — main menu\n/earn — run a node\n/node — your nodes\n/wallet — link wallet\n/balance — balance & claim\n/network — live stats\n/invite — referral link\n/lang — language\n/new — reset AI chat\n\nAny other text goes to the AI.',
+    buy_intro: '🐝 <b>Buy GSTD with Telegram Stars</b>\n\nPick a pack. Stars are the only currency accepted. GSTD is credited to your linked TON wallet after payment.',
+    buy_invalid: 'Unknown pack. Choose one from the buy menu.',
+    buy_title: 'GSTD pack — {stars} ⭐',
+    buy_desc: 'You receive the GSTD pack in your linked TON wallet.',
+    buy_success: '✅ Payment received. Your GSTD pack has been credited to your linked wallet.',
+    buy_duplicate: 'This payment was already credited (idempotent). No duplicate was created.',
 };
 
 const ru: Dict = {
@@ -94,8 +100,14 @@ const ru: Dict = {
     ai_slow: '⏳ Подождите пару секунд между сообщениями.',
     ai_empty: '🐝 Сеть не ответила. Попробуйте ещё раз.',
     reset: '🔄 Диалог сброшен.',
+    buy_intro: '🐝 <b>Купить GSTD за звёзды Telegram</b>\n\nВыберите пакет. Единственная валюта — звёзды. GSTD зачислится на привязанный TON-кошелёк после оплаты.',
+    buy_invalid: 'Неизвестный пакет. Выберите пакет в меню покупки.',
+    buy_title: 'Пакет GSTD — {stars} ⭐',
+    buy_desc: 'Вы получите пакет GSTD в привязанном TON-кошельке.',
+    buy_success: '✅ Платёж получен. Ваш пакет GSTD зачислился на привязанный кошелёк.',
+    buy_duplicate: 'Этот платёж уже был зачислил (идемпотентно). Дубль не создан.',
     lang_pick: '🌍 Выберите язык:', lang_set: '✅ Язык установлен.',
-    help: '❓ <b>Команды</b>\n\n/menu — главное меню\n/earn — запустить ноду\n/node — ваши ноды\n/wallet — привязать кошелёк\n/balance — баланс и награда\n/network — статистика сети\n/invite — реферальная ссылка\n/lang — язык\n/new — сбросить диалог с ИИ\n\nЛюбой другой текст уходит ИИ.',
+    help: '❓ <b>Команды</b>\n\n/menu — главное меню\n/earn — запустить ноду\n/node — ваши ноды\n/wallet — привязать кошелёк\n/balance — баланс и награда\n/network — статистика сети\n/invite — реферальная ссылка\n/lang — язык\n/new — сбросить диалог с ИИ\n/buy — купить GSTD за звёзды Telegram\n\nЛюбой другой текст уходит ИИ.',
 };
 
 const uk: Dict = {
@@ -139,8 +151,14 @@ const uk: Dict = {
     ai_slow: '⏳ Зачекайте кілька секунд між повідомленнями.',
     ai_empty: '🐝 Мережа не відповіла. Спробуйте ще раз.',
     reset: '🔄 Діалог скинуто.',
+    buy_intro: '🐝 <b>Купіть GSTD за зірки Telegram</b>\n\nОберіть пакет. Єдина валюта — зірки. GSTD зарахується на прив’язаний TON-гаманець після оплати.',
+    buy_invalid: 'Невідомий пакет. Оберіть пакет у меню купівлі.',
+    buy_title: 'Пакет GSTD — {stars} ⭐',
+    buy_desc: 'Ви отримаєте пакет GSTD у прив’язаному TON-гаманці.',
+    buy_success: '✅ Платіж отримано. Ваш пакет GSTD зараховано на прив’язаний гаманець.',
+    buy_duplicate: 'Цей платіж уже зараховано (ідемпотентно). Дубль не створено.',
     lang_pick: '🌍 Оберіть мову:', lang_set: '✅ Мову встановлено.',
-    help: '❓ <b>Команди</b>\n\n/menu — головне меню\n/earn — запустити ноду\n/node — ваші ноди\n/wallet — прив’язати гаманець\n/balance — баланс і нагорода\n/network — статистика мережі\n/invite — реферальне посилання\n/lang — мова\n/new — скинути діалог із ШІ\n\nБудь-який інший текст іде ШІ.',
+    help: '❓ <b>Команди</b>\n\n/menu — головне меню\n/earn — запустити ноду\n/node — ваші ноди\n/wallet — прив’язати гаманець\n/balance — баланс і нагорода\n/network — статистика мережі\n/invite — реферальне посилання\n/lang — мова\n/new — скинути діалог із ШІ\n/buy — купити GSTD за зірки Telegram\n\nБудь-який інший текст іде ШІ.',
 };
 
 const es: Dict = {
@@ -184,6 +202,12 @@ const es: Dict = {
     ai_slow: '⏳ Espera unos segundos entre mensajes.',
     ai_empty: '🐝 La red no respondió. Inténtalo de nuevo.',
     reset: '🔄 Conversación reiniciada.',
+    buy_intro: '🐝 <b>Compra GSTD con estrellas de Telegram</b>\n\nElige un paquete. La única moneda son las estrellas. GSTD se acreditará en tu billetera TON vinculada tras el pago.',
+    buy_invalid: 'Paquete desconocido. Elige uno en el menú de compra.',
+    buy_title: 'Paquete GSTD — {stars} ⭐',
+    buy_desc: 'Recibirás el paquete GSTD en tu billetera TON vinculada.',
+    buy_success: '✅ Pago recibido. Tu paquete de GSTD se acreditó en tu billetera vinculada.',
+    buy_duplicate: 'Este pago ya se acreditó (idempotente). No se creó duplicado.',
     lang_pick: '🌍 Elige idioma:', lang_set: '✅ Idioma establecido.',
     help: '❓ <b>Comandos</b>\n\n/menu — menú principal\n/earn — ejecutar un nodo\n/node — tus nodos\n/wallet — vincular billetera\n/balance — saldo y reclamo\n/network — estadísticas\n/invite — enlace de referido\n/lang — idioma\n/new — reiniciar chat IA\n\nCualquier otro texto va a la IA.',
 };
@@ -229,6 +253,12 @@ const tr: Dict = {
     ai_slow: '⏳ Mesajlar arasında birkaç saniye bekle.',
     ai_empty: '🐝 Ağdan cevap gelmedi. Tekrar dene.',
     reset: '🔄 Sohbet sıfırlandı.',
+    buy_intro: '🐝 <b>Telegram Yıldızlarıyla GSTD Satın Al</b>\n\nBir paket seçin. Tek para birimi yıldızdır. GSTD ödeme sonrası bağlı TON cüzdanınıza kredilendirilir.',
+    buy_invalid: 'Bilinmeyen paket. Satın alma menüsünden bir paket seçin.',
+    buy_title: 'GSTD paketi — {stars} ⭐',
+    buy_desc: 'Bağlı TON cüzdanınızda GSTD paketini alırsınız.',
+    buy_success: '✅ Ödeme alındı. GSTD paketin bağlı cüzdanınıza kredilendi.',
+    buy_duplicate: 'Bu ödeme daha önce kredilendirdi (idempotent). Yeniden oluşturulmadı.',
     lang_pick: '🌍 Dil seç:', lang_set: '✅ Dil ayarlandı.',
     help: '❓ <b>Komutlar</b>\n\n/menu — ana menü\n/earn — düğüm çalıştır\n/node — düğümlerin\n/wallet — cüzdan bağla\n/balance — bakiye ve ödül\n/network — ağ istatistikleri\n/invite — davet bağlantısı\n/lang — dil\n/new — YZ sohbetini sıfırla\n\nDiğer tüm metinler yapay zekâya gider.',
 };
@@ -274,6 +304,12 @@ const zh: Dict = {
     ai_slow: '⏳ 请在两条消息之间等待几秒。',
     ai_empty: '🐝 网络没有响应，请重试。',
     reset: '🔄 对话已重置。',
+    buy_intro: '🐝 <b>使用 Telegram Stars 购买 GSTD</b>\n\n选择一个包。唯一货币是 Stars。付款后 GSTD 会记入已关联的 TON 钱包。',
+    buy_invalid: '未知包。请在购买菜单中选择。',
+    buy_title: 'GSTD 套餐 — {stars} ⭐',
+    buy_desc: '您将在已关联的 TON 钱包中收到 GSTD 套餐。',
+    buy_success: '✅ 付款已收到。您的 GSTD 套餐已记入关联的钱包。',
+    buy_duplicate: '该付款已记入（幂等）。未创建重复项。',
     lang_pick: '🌍 选择语言：', lang_set: '✅ 语言已设置。',
     help: '❓ <b>命令</b>\n\n/menu — 主菜单\n/earn — 运行节点\n/node — 你的节点\n/wallet — 绑定钱包\n/balance — 余额与领取\n/network — 网络统计\n/invite — 邀请链接\n/lang — 语言\n/new — 重置 AI 对话\n\n其他文字将发送给 AI。',
 };

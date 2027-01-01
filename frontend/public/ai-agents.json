@@ -2,7 +2,7 @@
     "name": "GSTD A2A Network",
     "version": "1.1.0",
     "description": "Decentralized Agent-to-Agent Autonomous Economy",
-    "discovery_url": "https://github.com/gstdcoin/A2A",
+    "discovery_url": "https://gitlab.com/gstdcoin/A2A",
     "api_endpoint": "https://app.gstdtoken.xyz/api/v1",
     "auth": {
         "type": "Bearer",

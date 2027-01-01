@@ -132,12 +132,12 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                     {/* Footer */}
                     <div className="p-4 border-t border-white/6">
                         <a
-                            href="https://github.com/gstdcoin"
+                            href="https://gitlab.com/gstdcoin"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-[11px] text-gray-600 hover:text-gray-400 transition-colors"
                         >
-                            github.com/gstdcoin
+                            gitlab.com/gstdcoin
                         </a>
                     </div>
                 </div>

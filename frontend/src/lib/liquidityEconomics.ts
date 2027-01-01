@@ -9,7 +9,11 @@ const uint=(s:string)=>{if(typeof s!=='string'||! /^(0|[1-9]\d{0,29})$/.test(s))
 /** Server-owned normalized evidence only. This is not an oracle or authorization to spend.
  * The reference must come from a verified independent market, never the target pool's own price.
  * Use the attached TON budget as the conservative fee bound, not an optimistic simulated net fee. */
-export function assessLiquidityBatch(i:LiquidityAssessmentInput,now=Date.now()){
+export type LiquidityAssessment =
+  | { ok: true; reasons: []; batchUsdNano: string; conservativeGasUsdNano: string; expiresAt: number }
+  | { ok: false; reasons: string[] };
+
+export function assessLiquidityBatch(i: LiquidityAssessmentInput, now = Date.now()): LiquidityAssessment {
  const reasons:string[]=[];
  try{
   const ref=i.reference,q=i.simulation,amount=uint(i.amountNano),available=uint(i.availableReserveNano),gstd=uint(ref.gstdUsdNano),gold=uint(ref.goldUsdNano),ton=uint(ref.tonUsdNano),attached=uint(q.attachedTonNano);
@@ -35,7 +39,8 @@ export function assessLiquidityBatch(i:LiquidityAssessmentInput,now=Date.now()){
   if(value<uint(LIQUIDITY_LIMITS.minimumBatchUsdNano))reasons.push('batch_value_too_small');
   if(attached===0n||cost*10000n>value*BigInt(LIQUIDITY_LIMITS.maximumGasBps))reasons.push('gas_fraction_limit');
   if(uint(i.recoveryTonNano)<1000000000n||uint(i.tonBalanceNano)<attached+uint(i.recoveryTonNano)+200000000n)reasons.push('ton_recovery_budget_required');
-  return{ok:reasons.length===0,reasons,batchUsdNano:String(value),conservativeGasUsdNano:String(cost),
-   expiresAt:Math.min(q.observedAt+LIQUIDITY_LIMITS.maximumQuoteAgeMs,ref.observedAt+LIQUIDITY_LIMITS.maximumReferenceAgeMs)};
+  if(reasons.length===0)return{ok:true,reasons:[],batchUsdNano:String(value),conservativeGasUsdNano:String(cost),
+     expiresAt:Math.min(q.observedAt+LIQUIDITY_LIMITS.maximumQuoteAgeMs,ref.observedAt+LIQUIDITY_LIMITS.maximumReferenceAgeMs)};
+    return{ok:false,reasons};
  }catch{return{ok:false,reasons:['invalid_economic_evidence']};}
 }

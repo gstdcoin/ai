@@ -40,7 +40,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     min_requirements: { ram_gb: 4, storage_gb: 20, bandwidth_mbps: 10 },
                     earn_per_hour: '2–10 GSTD',
                     setup: 'docker run -d -p 8080:8080 -e GSTD_WALLET_ADDRESS=YOUR_WALLET ghcr.io/gstdcoin/gstd-node:latest',
-                    docs_url: 'https://github.com/gstdcoin/gstdbot',
+                    docs_url: 'https://gitlab.com/gstdcoin/gstdbot',
                 },
                 {
                     type: 'mobile',
@@ -75,7 +75,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             quick_start: {
                 telegram: 'https://t.me/gstdaibot',
                 docker: 'docker run -d -p 8080:8080 -e GSTD_WALLET_ADDRESS=<your-wallet> ghcr.io/gstdcoin/gstd-node:latest',
-                github: 'https://github.com/gstdcoin/gstdbot',
+                github: 'https://gitlab.com/gstdcoin/gstdbot',
             },
         });
     } catch (err: any) {

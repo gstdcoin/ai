@@ -189,6 +189,22 @@ export async function claimMoney(wallet: string) {
                 fee: '0', createdAt: Date.now() }) } } };
     });
 }
+/** Stars purchase credit: idempotent by Telegram payment charge id, requires a
+ * reconciled backing system, and never creates spendable value without it. */
+export async function creditStarsPurchase(wallet: string, amount: bigint, chargeId: string, telegramUserId: string) {
+    if (amount <= 0n) throw new MoneyError('invalid_purchase_amount');
+    const key = accountKey(wallet), journal = PREFIX + 'stars:' + id(chargeId);
+    return atomic([SYS, key, journal], old => {
+        system(old[SYS]);
+                const a = parseAccount(old[key]);
+                if (old[journal]) return { value: { credited: false, duplicate: true, balance: BigInt(a.available) } };
+                change(a, 'available', amount);
+                return { value: { credited: true, duplicate: false, balance: BigInt(a.available) },
+                    tx: { writes: { [key]: JSON.stringify(a), [journal]: JSON.stringify({
+                        wallet: walletId(wallet), amount: String(amount), chargeId: String(chargeId),
+                        telegramUserId: String(telegramUserId), createdAt: Date.now() }) } } };
+    });
+}
 /** Promo credits are service-only: no conversion to available/pending or campaign funding. */
 export async function grantPromo(wallet: string, amount: bigint, reference: string) {
     const key = accountKey(wallet), journal = PREFIX + 'promo:' + id(reference);

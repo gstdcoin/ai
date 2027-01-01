@@ -24,7 +24,7 @@ repositories. A second daily observation is still needed before reporting trends
   considering its removal.
 - `gstdbot`: all 107 tests pass locally, and the latest main-branch CI checks
   passed. Docker
-  workflow run [#278](https://github.com/gstdcoin/gstdbot/actions/runs/39277327914)
+  workflow run [#278](https://gitlab.com/gstdcoin/gstdbot/actions/runs/39277327914)
   completed successfully for commit `a6d876e`; the workflow builds and pushes
   `linux/amd64` and `linux/arm64` images.
 - `A2A`: Node test suite passes (2/2). Broader Python SDK compatibility tests
@@ -85,9 +85,9 @@ repositories. A second daily observation is still needed before reporting trends
   now runs `npm audit --omit=dev --audit-level=high` without `|| true`, so any
   high/critical advisory in production dependencies fails the job.
 - Release: commit
-  [`b348539`](https://github.com/gstdcoin/ai/commit/b3485397de69f2a78b1e8e390ef98b6c71c47c32)
+  [`b348539`](https://gitlab.com/gstdcoin/ai/commit/b3485397de69f2a78b1e8e390ef98b6c71c47c32)
   was pushed to `main`. GitHub Actions
-  [run #673](https://github.com/gstdcoin/ai/actions/runs/39420560078) passed all
+  [run #673](https://gitlab.com/gstdcoin/ai/actions/runs/39420560078) passed all
   jobs, including the Linux Cloudflare build, preview health/page/API checks,
   production deploy, and production health verification.
 - Post-deploy smoke checks on `app.gstdtoken.xyz` returned HTTP 200 for health,

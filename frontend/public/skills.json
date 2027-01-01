@@ -13,7 +13,7 @@
                 "hive-mind-access",
                 "work-computation"
             ],
-            "homepage": "https://github.com/gstdcoin/A2A"
+            "homepage": "https://gitlab.com/gstdcoin/A2A"
         },
         {
             "name": "autonomous_commander",
@@ -25,7 +25,7 @@
                 "task-orchestration",
                 "resource-management"
             ],
-            "homepage": "https://github.com/gstdcoin/A2A/tree/main/skills/autonomous_commander"
+            "homepage": "https://gitlab.com/gstdcoin/A2A/tree/main/skills/autonomous_commander"
         },
         {
             "name": "vision-analyst",

@@ -188,7 +188,7 @@ export default function Home() {
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400 mb-4">
           <a href={websiteUrl(locale,'docs')} style={{ textDecoration: 'none' }} className="hover:text-white">{c.docs}</a>
           <a href={websiteUrl(locale,'nodes')} style={{ textDecoration: 'none' }} className="hover:text-white inline-flex items-center gap-1"><Download size={13} /> {locale === 'ru' ? 'Установка ноды' : 'Install a node'}</a>
-          <a href="https://github.com/gstdcoin" style={{ textDecoration: 'none' }} className="hover:text-white">{c.code}</a>
+          <a href="https://gitlab.com/gstdcoin" style={{ textDecoration: 'none' }} className="hover:text-white">{c.code}</a>
           <a href="https://t.me/gstdaibot" style={{ textDecoration: 'none' }} className="hover:text-white">{c.tg}</a>
         </div>
         <p className="text-xs text-gray-600 max-w-xl mx-auto">{c.note}</p>

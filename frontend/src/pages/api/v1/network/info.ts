@@ -63,7 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         },
         install_node: 'curl -fsSL https://raw.githubusercontent.com/gstdcoin/gstdbot/main/install.sh | bash',
         docs:         origin,
-        github:       'https://github.com/gstdcoin',
+        github:       'https://gitlab.com/gstdcoin',
         timestamp:    Date.now(),
     });
 }

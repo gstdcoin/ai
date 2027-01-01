@@ -20,7 +20,7 @@ GSTD соединяет людей, которым нужен ИИ, и опер�
 3. В **«Кошельке начислений»** укажите свой публичный TON-адрес и нажмите **«Привязать мой кошелёк»**. Дождитесь подтверждения. Seed-фраза и приватный ключ не нужны. Старые задания и балансы не переносятся.
 4. В **«Каталоге моделей»** выберите вариант по оценке RAM/диска либо публичный GGUF из Hugging Face. Скачайте и проверьте локальным запросом. Оценка совместимости не гарантирует запуск или скорость.
 5. Проверьте регистрацию, heartbeat и свободный вычислительный слот. Для исходящей очереди публичный входящий порт не нужен; прямому чату нужен защищённый доступный HTTPS-маршрут. Не публикуйте Ollama напрямую.
-6. Обновление исходной установки запускается из панели, с проверкой версии и подтверждением. Docker и системный HTTPS-компонент имеют отдельные процедуры обслуживания: [руководство оператора](https://github.com/gstdcoin/gstdbot/blob/main/docs/OPERATOR_PANEL.md).
+6. Обновление исходной установки запускается из панели, с проверкой версии и подтверждением. Docker и системный HTTPS-компонент имеют отдельные процедуры обслуживания: [руководство оператора](https://gitlab.com/gstdcoin/gstdbot/blob/main/docs/OPERATOR_PANEL.md).
 
 У каждой машины своя идентичность ноды. Кластер сейчас распределяет запросы по отдельным нодам; память нескольких GPU/компьютеров автоматически не объединяется для одной модели. Текущий лимит регистрации — десять живых идентичностей на регистрационный кошелёк.
 
@@ -44,7 +44,7 @@ GSTD соединяет людей, которым нужен ИИ, и опер�
 
 ### 4. Создаю приложение
 
-[API и SDK](https://gstdtoken.xyz/developers?lang=ru). Используйте точный идентификатор модели, обрабатывайте недоступность и лимиты. Для работника нужна постоянная подписывающая Ed25519-идентичность; один адрес кошелька не авторизует запросы. [A2A](https://github.com/gstdcoin/A2A) экспериментальный; стандартная нода — [gstdbot](https://github.com/gstdcoin/gstdbot). Наличие примера не доказывает, что сервис включён.
+[API и SDK](https://gstdtoken.xyz/developers?lang=ru). Используйте точный идентификатор модели, обрабатывайте недоступность и лимиты. Для работника нужна постоянная подписывающая Ed25519-идентичность; один адрес кошелька не авторизует запросы. [A2A](https://gitlab.com/gstdcoin/A2A) экспериментальный; стандартная нода — [gstdbot](https://gitlab.com/gstdcoin/gstdbot). Наличие примера не доказывает, что сервис включён.
 
 ### Если что-то не работает
 
@@ -53,7 +53,7 @@ GSTD соединяет людей, которым нужен ИИ, и опер�
 - **Баланс не совпал:** сравните адрес, сеть и способ расчёта. Средства escrow не отображаются как внутренний баланс платформы.
 - **Кошелёк не открывает запрос:** проверьте сеть и поддержку TON Connect text-signing. Не отправляйте перевод вручную на случайный адрес.
 - **Telegram:** [@gstdaibot](https://t.me/gstdaibot) — интерфейс платформы. Полная проверка доставки и языка Mini App на устройстве пользователя остаётся отдельным сценарием.
-- **Сбой/восстановление:** сохраните приватную копию ключей ноды и конфигурации; не запускайте две копии одной идентичности. [Восстановление](https://github.com/gstdcoin/gstdbot/blob/main/docs/RECOVERY_REHEARSAL.md).
+- **Сбой/восстановление:** сохраните приватную копию ключей ноды и конфигурации; не запускайте две копии одной идентичности. [Восстановление](https://gitlab.com/gstdcoin/gstdbot/blob/main/docs/RECOVERY_REHEARSAL.md).
 
 ## English
 
@@ -68,7 +68,7 @@ Open [chat](https://app.gstdtoken.xyz/chat), choose an available model and expli
 3. In **Reward wallet**, bind your public TON address. Keep the node identity; existing balances and assigned jobs retain their previous recipient. Never provide a seed phrase or private key.
 4. Download a resource-compatible model from **Model directory**, a public Hugging Face GGUF or an explicit supported Ollama name. Test a local prompt first. Estimates are not runtime or speed guarantees.
 5. Check registration, heartbeat and a free compute slot. Outbound assigned work needs no public incoming port; direct chat needs a reachable protected HTTPS endpoint. Never expose Ollama directly.
-6. Use the dashboard's reviewed source update workflow. Docker and privileged HTTPS software have separate maintenance procedures: [operator guide](https://github.com/gstdcoin/gstdbot/blob/main/docs/OPERATOR_PANEL.md).
+6. Use the dashboard's reviewed source update workflow. Docker and privileged HTTPS software have separate maintenance procedures: [operator guide](https://gitlab.com/gstdcoin/gstdbot/blob/main/docs/OPERATOR_PANEL.md).
 
 Each machine has its own identity. Multi-host installations distribute requests; they do not automatically pool memory for one model. Registration currently permits ten live identities per registration wallet.
 

@@ -17,6 +17,8 @@ import { callNodeChat } from '../../../../lib/nodes';
 import { edgeChat } from '../../../../lib/edgeAi';
 import { isValidWebhookRequest } from '../../../../lib/telegramWebhookAuth';
 import { LANGS, LANG_NAMES, Lang, resolveLang, t, parseCommand, parseReferrer } from '../../../../lib/tgbot/i18n';
+import { STAR_PACKS, isStarPack, starsToGstdNano, parseStarsPayload, starsInvoice } from '../../../../lib/stars';
+import { creditStarsPurchase, units } from '../../../../lib/money';
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
 const SWARM_URL = process.env.GSTD_SWARM_URL || 'https://app.gstdtoken.xyz';
@@ -208,6 +210,59 @@ async function viewWallet(c: Ctx): Promise<View> {
     return wallet ? viewBalance(c) : { text: t(c.lang, 'wallet_prompt'), kb: [[{text:t(c.lang,'btn_app'),web_app:{url:appUrl(c.lang)}}],...backKb(c.lang)] };
 }
 
+// ── Telegram Stars purchases ────────────────────────────────────────────────
+// Stars are the only accepted currency. The invoice total is in stars; the
+// ledger credit is derived from the same pack table, so no path can credit more
+// than the user paid. Idempotent on the Telegram charge id.
+const buyKeyboard = (lang: Lang): any[][] => [
+    ...STAR_PACKS.map(p => [{ text: `${p.stars} ⭐ — ${units(BigInt(p.gstdNano))} GSTD`, callback_data: `buy:${p.stars}` }]),
+    ...backKb(lang),
+];
+
+async function viewBuy(c: Ctx): Promise<View> {
+    return { text: t(c.lang, 'buy_intro'), kb: buyKeyboard(c.lang) };
+}
+
+async function sendBuyInvoice(c: Ctx, stars: number): Promise<void> {
+    if (!isStarPack(stars)) return show(c, { text: t(c.lang, 'buy_invalid') });
+    const wallet = await verifiedTelegramWallet(c.userId);
+    if (!wallet) return show(c, { text: t(c.lang, 'wallet_prompt'), kb: [[{ text: t(c.lang, 'btn_app'), web_app: { url: appUrl(c.lang) } }], ...backKb(c.lang)] });
+    const payload = `stars:${stars}`;
+        // XTR (Stars) invoices take total_amount in stars and no prices array.
+        const invoice = starsInvoice(stars);
+        await tg('sendInvoice', {
+            chat_id: c.chatId, title: t(c.lang, 'buy_title', { stars }), description: t(c.lang, 'buy_desc'),
+            payload, currency: invoice.currency, total_amount: invoice.total_amount,
+            provider_token: '', start_parameter: 'buy',
+        });
+}
+
+async function handlePreCheckout(u: any): Promise<void> {
+    const q = u.pre_checkout_query;
+    if (!q) return;
+    const stars = parseStarsPayload(q.invoice_payload);
+    // Telegram requires an answer within 10 seconds; declining is safer than a hang.
+    await tg('answerPreCheckoutQuery', { pre_checkout_query_id: q.id, ok: stars !== null }).catch(() => {});
+}
+
+async function handleSuccessfulPayment(msg: any): Promise<void> {
+    const sp = msg?.successful_payment;
+    if (!sp) return;
+    const stars = parseStarsPayload(sp.invoice_payload);
+    if (stars === null) return;
+    if (Number(sp.total_amount) !== stars) return;
+    const wallet = await verifiedTelegramWallet(msg.from?.id);
+    const lang = await getLang(msg.from?.id, msg.from?.language_code);
+    const ctx: Ctx = { chatId: msg.chat?.id ?? 0, userId: msg.from?.id ?? 0, lang, name: msg.from?.first_name || '' };
+    if (!wallet) {
+        await show(ctx, { text: t(lang, 'wallet_prompt'), kb: [[{ text: t(lang, 'btn_app'), web_app: { url: appUrl(lang) } }]] });
+        return;
+    }
+    const result = await creditStarsPurchase(wallet, starsToGstdNano(stars), String(sp.telegram_payment_charge_id), String(msg.from.id));
+    // No msgId: a payment message must never be edited into a receipt.
+    await show({ ...ctx, msgId: undefined }, { text: t(lang, result.credited ? 'buy_success' : 'buy_duplicate') });
+}
+
 const viewHelp = async (c: Ctx): Promise<View> => ({ text: t(c.lang, 'help'), kb: backKb(c.lang) });
 const TOOLS=['summary','translate','rewrite'] as const;
 type AiTool=typeof TOOLS[number];
@@ -226,11 +281,12 @@ async function viewLang(c: Ctx): Promise<View> {
 
 const VIEWS: Record<string, (c: Ctx) => Promise<View>> = {
     menu: viewMenu, start: viewStart, balance: viewBalance, earn: viewEarn, nodes: viewNodes, claim: viewClaim,
-    network: viewNetwork, invite: viewInvite, wallet: viewWallet, help: viewHelp, ai: viewAiHint, tools:viewAiHint, lang: viewLang,
+    network: viewNetwork, invite: viewInvite, wallet: viewWallet, help: viewHelp, ai: viewAiHint, tools:viewAiHint, lang: viewLang, buy: viewBuy,
 };
 const COMMAND_VIEW: Record<string, string> = {
     start: 'start', menu: 'menu', help: 'help', balance: 'balance', wallet: 'wallet', earn: 'earn',
     tools:'tools', node: 'nodes', nodes: 'nodes', claim: 'claim', network: 'network', invite: 'invite', lang: 'lang',
+    buy: 'buy',
 };
 
 async function runView(c: Ctx, name: string): Promise<void> {
@@ -326,6 +382,14 @@ async function handleAI(c: Ctx, text: string, tool?:AiTool): Promise<void> {
 // ── Dispatcher ───────────────────────────────────────────────────────────────
 async function processUpdate(update: any): Promise<void> {
 
+    if (update.pre_checkout_query) {
+        await handlePreCheckout(update);
+        return;
+    }
+    if (update.successful_payment || update.message?.successful_payment) {
+        await handleSuccessfulPayment(update.successful_payment ? update : update.message);
+        return;
+    }
     if (update.inline_query) {
         const q = update.inline_query;
         const lang = await getLang(q.from.id, q.from.language_code);
@@ -351,7 +415,13 @@ async function processUpdate(update: any): Promise<void> {
         const lang = await getLang(userId, cb.from?.language_code);
         const ctx: Ctx = { chatId, userId, lang, name: cb.from?.first_name || '', msgId: cb.message?.message_id, updateId: update.update_id };
         const data: string = cb.data || '';
-        if(data.startsWith('tool:')&&TOOLS.includes(data.slice(5) as AiTool)){
+        if (data.startsWith('buy:')) {
+                    const stars = Number(data.slice(4));
+                    if (Number.isInteger(stars) && isStarPack(stars)) await sendBuyInvoice(ctx, stars);
+                    else await show(ctx, { text: t(ctx.lang, 'buy_invalid') });
+                    return;
+                }
+                if (data.startsWith('tool:')&&TOOLS.includes(data.slice(5) as AiTool)){
             await sendToolPrompt(ctx,data.slice(5) as AiTool);
         } else if (data.startsWith('setlang:')) {
             const nl = resolveLang(data.slice(8));

@@ -17,7 +17,7 @@ The Redis SDK may return decoded JSON objects; multi-get and queue pop preserve 
 
 ## Validation and evidence
 
-Current acceptance is tracked in [READINESS.md](READINESS.md), with [GitHub CI and deployment results](https://github.com/gstdcoin/ai/actions). Run the platform test suite, TypeScript checks and disposable Redis financial tests before publishing. The node repository separately checks fresh-source installation and offline non-root startup.
+Current acceptance is tracked in [READINESS.md](READINESS.md), with [GitHub CI and deployment results](https://gitlab.com/gstdcoin/ai/actions). Run the platform test suite, TypeScript checks and disposable Redis financial tests before publishing. The node repository separately checks fresh-source installation and offline non-root startup.
 
 Read current node counts from the canonical live registry; independent multi-operator resilience remains an acceptance gate. Local and public-platform inference have returned real model responses. Isolated accounting tests are not mainnet transactions or proof of multi-host resilience.
 

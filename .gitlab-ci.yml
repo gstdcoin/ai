@@ -1,0 +1,72 @@
+# GSTD Platform — GitLab CI (порт .github/workflows/ci.yml)
+# Переменные CI/CD (Settings > CI/CD > Variables): CLOUDFLARE_API_TOKEN,
+# CLOUDFLARE_ACCOUNT_ID, KV_REST_API_URL, KV_REST_API_TOKEN, PREVIEW_KV_*,
+# ESCROW_MAINNET_TONCENTER_API_KEY (masked/protected).
+stages: [validate, build, deploy]
+
+default:
+  image: node:22-bookworm
+  cache:
+    key:
+      files: [frontend/package-lock.json]
+    paths: [frontend/node_modules/]
+  interruptible: true
+
+# ── Validate ───────────────────────────────────────────────────────────────
+validate:
+  stage: validate
+  name: Frontend (tsc/lint/tests)
+  before_script:
+    - cd frontend
+    - npm install --global npm@11.13.0
+    - npm ci
+  script:
+    - npx tsc --noEmit
+    - npm run lint
+    - npm test
+    - node --test tests/previewDeployment.test.mjs tests/productionSecrets.test.mjs
+    - sudo apt-get update -qq && sudo apt-get install -y -qq redis-server redis-tools
+    - node tests/moneyRedis.test.cjs
+    - node tests/moneyRest.test.cjs --create-free-database
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH
+
+# ── Build ──────────────────────────────────────────────────────────────────
+build:
+  stage: build
+  name: Cloudflare adapter build
+  before_script:
+    - cd frontend
+    - npm install --global npm@11.13.0
+    - npm ci
+  script:
+    - npm run cf:build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+# ── Deploy (main only) ─────────────────────────────────────────────────────
+deploy:
+  stage: deploy
+  name: Deploy preview + production
+  needs: [validate, build]
+  resource_group: gstd-platform-cloudflare-deploy
+  before_script:
+    - cd frontend
+    - npm install --global npm@11.13.0
+    - npm ci
+  script:
+    # Preview
+    - node ../scripts/prepare-preview-redis.mjs
+    - bash ../scripts/retry-cloudflare-transient.sh npx wrangler deploy --config wrangler.jsonc
+    - WORKER_URL="$(grep -Eo 'https://[[:alnum:].-]*\.workers\.dev' ../../*.log 2>/dev/null | tail -n1 || true)"
+    # Production
+    - node ../scripts/production-runtime-secrets.mjs | npx wrangler secret bulk --config=wrangler.production.jsonc
+    - bash ../scripts/retry-cloudflare-transient.sh npm run cf:deploy -- --config=wrangler.production.jsonc
+    # Health
+    - curl --silent --fail --max-time 15 https://app.gstdtoken.xyz/api/v1/health
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  when: on_success

@@ -1,6 +1,6 @@
 # Reserve funding journal and economic admission — implementation status
 
-The owner selected permanent locking of received GSTD/XAUt0 LP. The contract sources and real-DEX-code sandbox LP/refund tests are in [contracts](https://github.com/gstdcoin/contracts/blob/master/docs/LIQUIDITY_RESERVE.md). No mainnet reserve vault is deployed by these modules.
+The owner selected permanent locking of received GSTD/XAUt0 LP. The contract sources and real-DEX-code sandbox LP/refund tests are in [contracts](https://gitlab.com/gstdcoin/contracts/blob/master/docs/LIQUIDITY_RESERVE.md). No mainnet reserve vault is deployed by these modules.
 
 ## Implemented, tested backend components
 

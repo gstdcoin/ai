@@ -61,13 +61,13 @@ describe('GSTD Open Intelligence collector', () => {
     it('deduplicates one daily observation and bounds retained history', () => {
         const snapshot = (date: string): RepositorySnapshot => ({
             observed_at: `${date}T04:15:00.000Z`,
-            source_url: 'https://github.com/gstdcoin/ai/commits/main.atom',
+            source_url: 'https://gitlab.com/gstdcoin/ai/commits/main.atom',
             source_status: 'fetched',
             schema_version: 2,
             quality: { valid: true, warnings: [] },
             data: {
                 name: 'gstdcoin/ai',
-                url: 'https://github.com/gstdcoin/ai',
+                url: 'https://gitlab.com/gstdcoin/ai',
                 default_branch: 'main',
                 commits: [{ id: commitId(1), committed_at: `${date}T00:00:00Z` }],
                 latest_commit_id: commitId(1),
@@ -86,13 +86,13 @@ describe('GSTD Open Intelligence collector', () => {
     it('derives visible new commits and does not claim a count without history', () => {
         const make = (date: string, id: number, newCommits: number | null): RepositorySnapshot => ({
             observed_at: date,
-            source_url: 'https://github.com/gstdcoin/ai/commits/main.atom',
+            source_url: 'https://gitlab.com/gstdcoin/ai/commits/main.atom',
             source_status: 'fetched',
             schema_version: 2,
             quality: { valid: true, warnings: [] },
             data: {
                 name: 'gstdcoin/ai',
-                url: 'https://github.com/gstdcoin/ai',
+                url: 'https://gitlab.com/gstdcoin/ai',
                 default_branch: 'main',
                 commits: [{ id: commitId(id), committed_at: date }],
                 latest_commit_id: commitId(id),

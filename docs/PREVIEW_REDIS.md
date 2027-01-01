@@ -8,7 +8,7 @@ Credentials are masked before SDK probes and supplied through job-scoped `GITHUB
 
 When the owner has configured the GitHub secret `ESCROW_MAINNET_TONCENTER_API_KEY`, the production step first reads configuration parameter 19 through the fixed Toncenter mainnet endpoint and verifies global ID `-239`. Only then does it forward the key to the production Worker with the other runtime secrets. A missing optional input preserves an existing Worker binding; an invalid key/network blocks publication. A post-deploy catalog check confirms `rpc_configured: true` when a key was supplied. This read-only probe does not sign, broadcast or activate a contract.
 
-If a completed deployment logs `No repository RPC key supplied` and the catalog still reports `rpc_configured:false`, save that secret in [gstdcoin/ai Actions secrets](https://github.com/gstdcoin/ai/settings/secrets/actions), then run the CI workflow on main again. The secret value belongs in GitHub settings, never chat, a source commit or a workflow input. Preview isolation and normal platform health do not depend on this optional mainnet RPC credential.
+If a completed deployment logs `No repository RPC key supplied` and the catalog still reports `rpc_configured:false`, save that secret in [gstdcoin/ai Actions secrets](https://gitlab.com/gstdcoin/ai/settings/secrets/actions), then run the CI workflow on main again. The secret value belongs in GitHub settings, never chat, a source commit or a workflow input. Preview isolation and normal platform health do not depend on this optional mainnet RPC credential.
 
 ## Preview access
 
